@@ -271,7 +271,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 items-stretch">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
             {[
               {
                 badge: 'LIVE ON PDFCART',
@@ -280,7 +280,7 @@ export default function App() {
                 sub: 'to ' + formatPrice(199, 9.99, currency) + ' · 13 live packs & bundles',
                 highlight: false,
                 points: [
-                  '8 separate ₹20 category packs (20–38 pg)',
+                  '8 separate ₹20 packs (20–38 pg)',
                   '5 bundles: 50, 75, 100, 150 & All 207',
                   'Instant UPI checkout on pdfcart.in',
                 ],
@@ -293,9 +293,9 @@ export default function App() {
                 sub: 'to ' + formatPrice(199, 9.99, currency) + ' · 17 packs + Free Sampler',
                 highlight: true,
                 points: [
-                  '7 pen, pencil drawing & filling styles + Jewel',
-                  'Pick 25, 50, 100, 150, or All 200 designs',
-                  'Protected Look Inside for every single pack',
+                  'Blank pen, pencil shading & Jewel art',
+                  'Pick 25, 50, 100, 150, or All 200',
+                  'Protected Look Inside every pack',
                 ],
                 col: 'mandalas' as CollectionKey,
               },
@@ -307,10 +307,23 @@ export default function App() {
                 highlight: false,
                 points: [
                   'Exact 2027 dated pure-vector PDFs',
-                  '₹49 minis · ₹149 full 70 pg · ₹249 all 4',
-                  'Print on A4 OR use on GoodNotes/iPad',
+                  '₹49 minis · ₹149 full · ₹249 all 4',
+                  'Print on A4 or use on GoodNotes',
                 ],
                 col: 'planners' as CollectionKey,
+              },
+              {
+                badge: '200 COZY SCENES',
+                title: 'Cozy Bold & Easy',
+                price: formatPrice(29, 1.99, currency),
+                sub: 'to ' + formatPrice(199, 9.99, currency) + ' · 17 packs + Free Sampler',
+                highlight: false,
+                points: [
+                  '8 chunky-line themes × 25 scenes',
+                  'Marker, crayon & pencil friendly',
+                  'Pick 25, 50, 100, 150, or All 200',
+                ],
+                col: 'cozy' as CollectionKey,
               },
             ].map((tier, i) => (
               <motion.div
@@ -320,9 +333,9 @@ export default function App() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: i * 0.08 }}
                 whileHover={{ y: -6 }}
-                className={`rounded-3xl p-7 flex flex-col border transition-shadow ${
+                className={`rounded-3xl p-6 flex flex-col border transition-shadow ${
                   tier.highlight
-                    ? 'bg-[#141B29] text-white border-[#C49C56] shadow-[0_24px_60px_rgba(20,27,41,0.28)] ring-2 ring-[#C49C56]/40 md:-mt-3 md:mb-3'
+                    ? 'bg-[#141B29] text-white border-[#C49C56] shadow-[0_24px_60px_rgba(20,27,41,0.28)] ring-2 ring-[#C49C56]/40 lg:-mt-2 lg:mb-2'
                     : 'bg-white text-[#141B29] border-[#E5DDD0] shadow-md'
                 }`}
               >
