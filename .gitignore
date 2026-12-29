@@ -1,0 +1,20 @@
+# Dependencies & Build Outputs
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Marketing Reels (stored separately in D:\Digital Product\LittleSpark_Marketing_Reels\)
+public/reels/
+*.mp4
+*.mov
+*.webm
+
+# Temp & Scripts Artifacts
+scripts/_*/
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*

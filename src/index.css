@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #141B29;
+  --color-midnight-soft: #1F2A3E;
+  --color-cream: #F7F2E9;
+  --color-cream-dark: #EDE5D8;
+  --color-gold: #C49C56;
+  --color-gold-light: #E2C78E;
+  --color-gold-dark: #9B7738;
+  --color-sage: #2E4A3E;
+  --color-plum: #4B3B5C;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F2E9;
+}
+::-webkit-scrollbar-thumb {
+  background: #C49C56;
+  border-radius: 999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Protected Preview Hardening */
+.protected-surface {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
+.protected-surface img,
+.protected-surface canvas {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+@media print {
+  .no-print,
+  .protected-modal {
+    display: none !important;
+  }
+  body::after {
+    content: "Protected Preview — Please purchase the official PDF from LittleSpark Studio to print.";
+    display: block;
+    font-size: 20px;
+    text-align: center;
+    padding: 80px 40px;
+    color: #141B29;
+  }
+}
