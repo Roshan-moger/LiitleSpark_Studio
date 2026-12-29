@@ -64,6 +64,7 @@ export default function Footer() {
             <li><a href="#shop" className="hover:text-[#E2C78E] transition-colors">Kids Drawing Packs (₹20–₹199)</a></li>
             <li><a href="#shop" className="hover:text-[#E2C78E] transition-colors">2027 Aesthetic Planners</a></li>
             <li><a href="#shop" className="hover:text-[#E2C78E] transition-colors">Cozy Bold &amp; Easy Coloring (200)</a></li>
+            <li><a href="#reels" className="hover:text-[#E2C78E] transition-colors">Promotion &amp; Marketing Reels</a></li>
             <li><a href="#freebies" className="hover:text-[#E2C78E] transition-colors">Free Sample PDFs</a></li>
             <li><a href="#faq" className="hover:text-[#E2C78E] transition-colors">FAQ &amp; Print Help</a></li>
           </ul>

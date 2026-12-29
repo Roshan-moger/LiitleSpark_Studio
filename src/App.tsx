@@ -21,6 +21,7 @@ import Hero from './components/Hero';
 import ProductCard from './components/ProductCard';
 import ProductDetailModal from './components/ProductDetailModal';
 import SecureBookPreviewModal from './components/SecureBookPreviewModal';
+import ReelsSection from './components/ReelsSection';
 import Footer from './components/Footer';
 import {
   PRODUCTS,
@@ -619,6 +620,9 @@ export default function App() {
             )}
           </AnimatePresence>
         </section>
+
+        {/* Promotion & Marketing Reels Showcase */}
+        <ReelsSection onOpenCollection={(key) => openCollectionView(key)} />
 
         {/* Free Lead-Magnet Samplers Strip */}
         <section id="freebies" className="py-16 bg-[#EFE8DC] border-y border-[#DED6CA]">

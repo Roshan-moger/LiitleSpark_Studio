@@ -4,9 +4,7 @@ dist/
 dist-ssr/
 *.local
 
-# Marketing Reels (stored separately in D:\Digital Product\LittleSpark_Marketing_Reels\)
-public/reels/
-*.mp4
+# Ignore temporary/untracked videos outside public/reels/
 *.mov
 *.webm
 
