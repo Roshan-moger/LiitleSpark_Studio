@@ -11,7 +11,8 @@ export const SITE_CONFIG = {
     'Live Now on PDFCart: Kids Drawing Packs from ₹20 · 200 Mandala Ink Drawings · 2027 Aesthetic Planners',
   currencyDefault: 'INR' as 'INR' | 'USD',
 
-  // Your live main store URL!
+  // Your live website & main store URLs!
+  websiteUrl: 'https://littlespark-studio.netlify.app/',
   storeUrl: 'https://pdfcart.in/@roshanmoger',
 
   // Paste your real profile links below:
