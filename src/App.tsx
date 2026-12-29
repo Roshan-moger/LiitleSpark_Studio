@@ -12,6 +12,9 @@ import {
   Link2,
   X,
   Star,
+  ArrowLeft,
+  ArrowRight,
+  Layers,
 } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -21,15 +24,110 @@ import SecureBookPreviewModal from './components/SecureBookPreviewModal';
 import Footer from './components/Footer';
 import {
   PRODUCTS,
-  CATEGORY_TABS,
-  SIZE_FILTERS,
   TOPIC_FILTERS,
-  type ProductCategory,
   type SizeFilter,
   type TopicFilter,
   type ProductItem,
 } from './data/products';
 import { formatPrice, type Currency } from './utils/format';
+
+type CollectionKey = 'mandalas' | 'kids' | 'planners' | 'cozy' | 'freebies';
+
+interface CollectionDef {
+  id: CollectionKey;
+  title: string;
+  subtitle: string;
+  badge: string;
+  cover: string;
+  accent: string;
+  priceSummaryInr: string;
+  priceSummaryUsd: string;
+  priceChips: { labelInr: string; labelUsd: string; size: SizeFilter; topic?: TopicFilter }[];
+  countLabel: string;
+  topics: TopicFilter[];
+}
+
+const COLLECTIONS: CollectionDef[] = [
+  {
+    id: 'mandalas',
+    title: 'Unique Mandala Drawings',
+    subtitle:
+      '8 signature styles — 7 crisp Black & Pen ink art packs plus the Jewel Coloring edition. Pick 25, 50, 100, 150, or all 200!',
+    badge: '18 PACKS · FREE TO ₹199',
+    cover: '/images/covers/m-mix-200.jpg',
+    accent: '#141B29',
+    priceSummaryInr: 'Free · ₹29 · ₹49 · ₹99 · ₹149 · ₹199',
+    priceSummaryUsd: 'Free · $1.99 · $3.49 · $5.99 · $7.99 · $9.99',
+    countLabel: '17 Paid + 1 Free Sampler',
+    priceChips: [
+      { labelInr: 'All Mandalas', labelUsd: 'All Mandalas', size: 'all' },
+      { labelInr: 'Free Sampler', labelUsd: 'Free Sampler', size: 'free' },
+      { labelInr: '₹29 (25 Pg)', labelUsd: '$1.99 (25 Pg)', size: '25' },
+      { labelInr: '₹49 (50 Pg)', labelUsd: '$3.49 (50 Pg)', size: '50' },
+      { labelInr: '₹99 (100 Pg)', labelUsd: '$5.99 (100 Pg)', size: '100' },
+      { labelInr: '₹149 (150 Pg)', labelUsd: '$7.99 (150 Pg)', size: '150' },
+      { labelInr: '₹199 (All 200)', labelUsd: '$9.99 (All 200)', size: '200+' },
+    ],
+    topics: ['all', 'animals-birds', 'cute', 'floral', '3d-origami', 'classic-jewel', 'wall-art', 'all-styles'],
+  },
+  {
+    id: 'kids',
+    title: 'Kids Drawing Templates',
+    subtitle:
+      'Screen-free printable fun across Animals, Birds, Vehicles, Flowers, Fruits, Fantasy, Objects & Guided Activities — ALL LIVE on PDFCart!',
+    badge: '13 LIVE PACKS · ₹20 TO ₹199',
+    cover: '/images/covers/k-bundle-207.jpg',
+    accent: '#1F5E5B',
+    priceSummaryInr: '₹20 · ₹49 · ₹75 · ₹99 · ₹149 · ₹199',
+    priceSummaryUsd: '$1.49 · $2.99 · $3.99 · $4.99 · $6.99 · $9.99',
+    countLabel: '8 Single ₹20 Packs + 5 Bundles',
+    priceChips: [
+      { labelInr: 'All Kids Packs', labelUsd: 'All Kids Packs', size: 'all' },
+      { labelInr: '₹20 Activities (20 Pg)', labelUsd: '$1.49 (20 Pg)', size: 'mini' },
+      { labelInr: '₹20 Single (24–38 Pg)', labelUsd: '$1.49 Single', size: '25' },
+      { labelInr: '₹49 (50 Pg)', labelUsd: '$2.99 (50 Pg)', size: '50' },
+      { labelInr: '₹75 (75 Pg)', labelUsd: '$3.99 (75 Pg)', size: '75' },
+      { labelInr: '₹99 (100 Pg)', labelUsd: '$4.99 (100 Pg)', size: '100' },
+      { labelInr: '₹149 (150 Pg)', labelUsd: '$6.99 (150 Pg)', size: '150' },
+      { labelInr: '₹199 (All 207)', labelUsd: '$9.99 (All 207)', size: '200+' },
+    ],
+    topics: ['all', 'animals-birds', 'cute', 'floral', 'all-styles'],
+  },
+  {
+    id: 'planners',
+    title: '2027 Aesthetic Planners',
+    subtitle:
+      'Pure infinite-DPI vector PDFs with exact 2027 dates. 4 luxury themes (70 pages each) plus 4 focused mini packs — print or GoodNotes ready!',
+    badge: '10 PACKS · FREE TO ₹249',
+    cover: '/images/planner-hero.jpg',
+    accent: '#3D352E',
+    priceSummaryInr: 'Free · ₹49 · ₹149 · ₹249',
+    priceSummaryUsd: 'Free · $2.99 · $6.99 · $11.99',
+    countLabel: '4 Minis + 4 Themes + Mega + Free',
+    priceChips: [
+      { labelInr: 'All Planners', labelUsd: 'All Planners', size: 'all' },
+      { labelInr: 'Free Sampler', labelUsd: 'Free Sampler', size: 'free' },
+      { labelInr: '₹49 Mini (8–16 Pg)', labelUsd: '$2.99 Mini', size: 'mini' },
+      { labelInr: '₹149 Full (70 Pg)', labelUsd: '$6.99 Full', size: '70' },
+      { labelInr: '₹249 All 4 Themes', labelUsd: '$11.99 All 4', size: '200+' },
+    ],
+    topics: ['all', 'calendar-study', 'budget-habits', 'all-styles'],
+  },
+  {
+    id: 'cozy',
+    title: 'Cozy Bold & Easy Coloring',
+    subtitle:
+      'Coming soon! 200 chunky-line relaxing everyday scenes — bedrooms, cute cafés, kawaii kitchens, plants & rainy campfires.',
+    badge: 'COMING SOON · 200 PAGES',
+    cover: '/images/store-banner.jpg',
+    accent: '#6E4B2F',
+    priceSummaryInr: 'Planned: ₹29 · ₹49 · ₹99 · ₹199',
+    priceSummaryUsd: 'Planned: $1.99 – $9.99',
+    countLabel: '8 Cozy Themes In Production',
+    priceChips: [{ labelInr: 'Preview Teaser', labelUsd: 'Preview Teaser', size: 'all' }],
+    topics: ['all'],
+  },
+];
 
 const FAQS = [
   {
@@ -37,30 +135,26 @@ const FAQS = [
     a: 'All LittleSpark Studio products are instant digital PDF downloads. Nothing is shipped physically — you can print pages immediately at home, at a local print shop, or use planners digitally on GoodNotes, Notability, or Samsung Notes.',
   },
   {
-    q: 'Why can’t I download the preview pages in "Look Inside"?',
-    a: 'To protect our original artwork from unauthorized copying, the Look Inside preview shows watermarked low-resolution sample pages inside a protected viewer. The moment you purchase, you receive the clean, full-resolution, watermark-free printable PDF!',
-  },
-  {
     q: 'Are the mandalas coloring pages or black-and-white pen drawings?',
     a: 'Most of our mandala packs (Classic, Animal Silhouettes, Cute Characters, 3D Optical, Origami Spirals, Floral Clusters, and Feather Fans) are crisp black-and-pen drawing & ink art templates — ideal for fineliner tracing, sketching, practicing patterns, or framing in pure black & white! Only our Dot & Ornate Jewel Mandalas pack (Style 08) is designed specifically as a jewel-tone & metallic-pen coloring edition.',
   },
   {
-    q: 'Can I reprint the pages more than once?',
-    a: 'Yes! Once you purchase a pack, keep the PDF saved forever and reprint your favorite mandala drawing templates or 2027 weekly/budget sheets as many times as you like for personal or classroom use.',
+    q: 'Why can’t I download the preview pages in "Look Inside"?',
+    a: 'To protect our original artwork from unauthorized copying, the Look Inside preview shows watermarked low-resolution sample pages inside a protected viewer. The moment you purchase, you receive the clean, full-resolution, watermark-free printable PDF!',
   },
   {
-    q: 'What paper & pens work best?',
-    a: 'For black-and-pen Mandala drawing & tracing, 100–160 GSM smooth white paper works beautifully with black fineliners, micron pens, or brush pens. For the Dot & Jewel Coloring edition (Style 08), metallic gold/silver gel pens and colored pencils really shine! For the 2027 Planner, standard 80–100 GSM A4 paper is perfect.',
+    q: 'Can I reprint the pages more than once?',
+    a: 'Yes! Once you purchase a pack, keep the PDF saved forever and reprint your favorite templates or 2027 sheets as many times as you like for personal or classroom use.',
   },
   {
     q: 'Which countries and payment methods are supported?',
-    a: 'Switch currency anytime in the top bar between ₹ INR (UPI / GPay / PhonePe / Cards via SuperProfile or Razorpay) and $ USD (Cards / PayPal via Gumroad or Etsy).',
+    a: 'Switch currency anytime in the top bar between ₹ INR (UPI / GPay / PhonePe / Cards via PDFCart / SuperProfile) and $ USD (Cards / PayPal via Gumroad or Etsy).',
   },
 ];
 
 export default function App() {
   const [currency, setCurrency] = useState<Currency>('INR');
-  const [activeCategory, setActiveCategory] = useState<ProductCategory>('all');
+  const [openCollection, setOpenCollection] = useState<CollectionKey | null>(null);
   const [activeSize, setActiveSize] = useState<SizeFilter>('all');
   const [activeTopic, setActiveTopic] = useState<TopicFilter>('all');
   const [previewProduct, setPreviewProduct] = useState<ProductItem | null>(null);
@@ -68,39 +162,43 @@ export default function App() {
   const [linkNoticeProduct, setLinkNoticeProduct] = useState<ProductItem | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const filteredProducts = useMemo(() => {
-    return PRODUCTS.filter((p) => {
-      const catOk = activeCategory === 'all' || p.category === activeCategory;
-      const sizeOk = activeSize === 'all' || p.sizeBucket === activeSize;
-      const topicOk = activeTopic === 'all' || p.topicTags.includes(activeTopic);
-      return catOk && sizeOk && topicOk;
-    });
-  }, [activeCategory, activeSize, activeTopic]);
-
-  const jumpToFilter = (cat: ProductCategory, size: SizeFilter = 'all', topic: TopicFilter = 'all') => {
-    setActiveCategory(cat);
+  const openCollectionView = (key: CollectionKey, size: SizeFilter = 'all', topic: TopicFilter = 'all') => {
+    setOpenCollection(key);
     setActiveSize(size);
     setActiveTopic(topic);
-    document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => {
+      document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
   };
 
-  const resetFilters = () => {
-    setActiveCategory('all');
+  const backToCollections = () => {
+    setOpenCollection(null);
     setActiveSize('all');
     setActiveTopic('all');
+    document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  // Match products inside the currently open collection (include that collection's free sampler too!)
+  const collectionProducts = useMemo(() => {
+    if (!openCollection) return [];
+    const base = PRODUCTS.filter((p) => {
+      if (openCollection === 'mandalas') {
+        return p.category === 'mandalas' || p.id === 'free-mandala-sampler';
+      }
+      if (openCollection === 'planners') {
+        return p.category === 'planners' || p.id === 'free-2027-sampler';
+      }
+      return p.category === openCollection;
+    });
+    return base.filter((p) => {
+      const sizeOk = activeSize === 'all' || p.sizeBucket === activeSize;
+      const topicOk = activeTopic === 'all' || p.topicTags.includes(activeTopic);
+      return sizeOk && topicOk;
+    });
+  }, [openCollection, activeSize, activeTopic]);
+
+  const currentColDef = COLLECTIONS.find((c) => c.id === openCollection) || null;
   const freebies = useMemo(() => PRODUCTS.filter((p) => p.category === 'freebies'), []);
-
-  const openProductById = (id: string, openPreview = false) => {
-    const found = PRODUCTS.find((p) => p.id === id);
-    if (!found) return;
-    if (openPreview) {
-      setPreviewProduct(found);
-    } else {
-      setDetailProduct(found);
-    }
-  };
 
   const handleOpenPreview = (p: ProductItem) => {
     setDetailProduct(null);
@@ -132,11 +230,11 @@ export default function App() {
               <span key={rep} className="inline-flex items-center gap-8 pr-8">
                 <span>200 Mandala Ink Drawings</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
-                <span>Black &amp; Pen Art Templates</span>
-                <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
-                <span>Dot &amp; Jewel Coloring Edition</span>
+                <span>Kids Drawing Packs (₹20 – ₹199)</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
                 <span>2027 Aesthetic Planners</span>
+                <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
+                <span>Dot &amp; Jewel Coloring Edition</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
                 <span>Protected Look Inside Previews</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
@@ -148,60 +246,59 @@ export default function App() {
         </div>
 
         {/* Highlight 3-Tier Offer Spotlight */}
-        <section id="bundles" className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+        <section id="bundles" className="py-14 sm:py-18 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
             <div className="text-xs font-bold tracking-[0.24em] text-[#9B7738] uppercase mb-2">
               Simple Honest Value
             </div>
             <h2 className="font-serif text-4xl sm:text-5xl font-bold text-[#141B29]">
-              Pick Your <span className="italic text-[#9B7738]">Perfect</span> Pack
+              Top <span className="italic text-[#9B7738]">Collections</span> at a Glance
             </h2>
-            <p className="text-sm text-[#595F6A] mt-3">
-              Start small with a single favorite pack, or grab the complete master collection for
-              maximum savings.
+            <p className="text-sm text-[#595F6A] mt-2">
+              Click any collection below to see <strong>every single price, size &amp; pack</strong> neatly inside.
             </p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6 items-stretch">
             {[
               {
-                badge: 'START SMALL',
-                title: 'Single-Style Packs',
-                price: formatPrice(29, 1.99, currency),
-                sub: 'or 2027 Mini Focus Packs from ' + formatPrice(49, 2.99, currency),
+                badge: 'LIVE ON PDFCART',
+                title: 'Kids Drawing Packs',
+                price: formatPrice(20, 1.49, currency),
+                sub: 'to ' + formatPrice(199, 9.99, currency) + ' · 13 live packs & bundles',
                 highlight: false,
                 points: [
-                  'Pick 1 mandala style (25 unique designs)',
-                  'Or 2027 Calendar, Budget, Habit or Study mini',
-                  'Protected Look Inside before you buy',
+                  '8 separate ₹20 category packs (20–38 pg)',
+                  '5 bundles: 50, 75, 100, 150 & All 207',
+                  'Instant UPI checkout on pdfcart.in',
                 ],
-                target: 'm-pack-as',
+                col: 'kids' as CollectionKey,
               },
               {
                 badge: 'MOST POPULAR',
-                title: '200 Unique Mandalas',
-                price: formatPrice(199, 9.99, currency),
-                sub: 'All 8 styles · Less than ₹1 per design!',
+                title: 'Unique Mandalas',
+                price: formatPrice(29, 1.99, currency),
+                sub: 'to ' + formatPrice(199, 9.99, currency) + ' · 17 packs + Free Sampler',
                 highlight: true,
                 points: [
-                  'ALL 8 signature styles × 25 designs each',
-                  '211 luxury A4 pages with TOC & dividers',
-                  'Reprint favorites forever for home & gifts',
+                  '7 crisp B&W pen art styles + Jewel Coloring',
+                  'Pick 25, 50, 100, 150, or All 200 designs',
+                  'Protected Look Inside for every single pack',
                 ],
-                target: 'mandala-200-master',
+                col: 'mandalas' as CollectionKey,
               },
               {
                 badge: 'NEW YEAR 2027',
-                title: 'All 4 Themes 2027',
-                price: formatPrice(249, 11.99, currency),
-                sub: '320 pure-vector pages (Print + GoodNotes)',
+                title: '2027 Life Planners',
+                price: formatPrice(49, 2.99, currency),
+                sub: 'to ' + formatPrice(249, 11.99, currency) + ' · 4 luxury themes',
                 highlight: false,
                 points: [
-                  'Beige, Sage, Soft Lavender & Midnight Gold',
-                  'All 4 full 70-page planners + 4 mini packs',
-                  'Tiny 2.63 MB instant download ZIP',
+                  'Exact 2027 dated pure-vector PDFs',
+                  '₹49 minis · ₹149 full 70 pg · ₹249 all 4',
+                  'Print on A4 OR use on GoodNotes/iPad',
                 ],
-                target: 'planner-2027-mega',
+                col: 'planners' as CollectionKey,
               },
             ].map((tier, i) => (
               <motion.div
@@ -226,11 +323,11 @@ export default function App() {
                 </span>
                 <h3 className="font-serif text-3xl font-bold mb-1">{tier.title}</h3>
                 <div
-                  className={`font-sans text-4xl font-extrabold mt-2 ${
+                  className={`font-sans text-3xl sm:text-4xl font-extrabold mt-2 ${
                     tier.highlight ? 'text-[#E2C78E]' : 'text-[#141B29]'
                   }`}
                 >
-                  {tier.price}
+                  From {tier.price}
                 </div>
                 <p
                   className={`text-xs mt-1 mb-6 ${
@@ -254,179 +351,263 @@ export default function App() {
                   ))}
                 </ul>
                 <button
-                  onClick={() => openProductById(tier.target, false)}
-                  className={`w-full py-3 rounded-full text-sm font-bold transition-all cursor-pointer ${
+                  onClick={() => openCollectionView(tier.col)}
+                  className={`w-full inline-flex items-center justify-center gap-2 py-3 rounded-full text-sm font-bold transition-all cursor-pointer ${
                     tier.highlight
                       ? 'bg-[#C49C56] text-[#141B29] hover:bg-[#D7B26B]'
                       : 'bg-[#141B29] text-white hover:bg-[#2E3B6E]'
                   }`}
                 >
-                  View Gallery &amp; Look Inside
+                  Open &amp; See All Prices
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               </motion.div>
             ))}
           </div>
         </section>
 
-        {/* Full Filterable Shop Grid — Pick Exactly What You Need */}
-        <section id="shop" className="py-16 sm:py-22 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
-            <div>
-              <div className="text-xs font-bold tracking-[0.24em] text-[#9B7738] uppercase mb-2">
-                Only Buy What You Need
-              </div>
-              <h2 className="font-serif text-4xl sm:text-5xl font-bold text-[#141B29]">
-                Pick Your <span className="italic text-[#9B7738]">Size &amp; Topic</span>
-              </h2>
-              <p className="text-sm text-[#595F6A] mt-2">
-                Don&apos;t need all 200 pages? Click any size (<strong>25 / 50 / 100 / 150 / 200</strong>) or topic (<strong>Animals &amp; Birds, Floral, Cute, 3D, Budget…</strong>) below!
-              </p>
-            </div>
-
-            {/* Category Filter Pills */}
-            <div className="flex flex-wrap gap-2">
-              {CATEGORY_TABS.map((tab) => {
-                const active = activeCategory === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveCategory(tab.id)}
-                    className={`relative px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#141B29] text-[#E2C78E] shadow-md'
-                        : 'bg-white text-[#454A54] border border-[#DED6CA] hover:border-[#C49C56]'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Interactive 1-Click Size + Topic Filter Box */}
-          <div className="bg-white rounded-3xl p-4 sm:p-5 border border-[#E5DDD0] shadow-xs mb-8 space-y-3.5">
-            {/* Row 1: Pack Size */}
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-extrabold tracking-widest uppercase text-[#9B7738] w-20 shrink-0">
-                By Size:
-              </span>
-              {SIZE_FILTERS.map((sf) => {
-                const active = activeSize === sf.id;
-                return (
-                  <button
-                    key={sf.id}
-                    onClick={() => setActiveSize(sf.id)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#C49C56] text-[#141B29] shadow-xs'
-                        : 'bg-[#F7F2E9] text-[#454A54] hover:bg-[#EAE1D2]'
-                    }`}
-                  >
-                    {sf.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Row 2: Topic / Theme */}
-            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#F0EAE0]">
-              <span className="text-[11px] font-extrabold tracking-widest uppercase text-[#9B7738] w-20 shrink-0">
-                By Topic:
-              </span>
-              {TOPIC_FILTERS.map((tf) => {
-                const active = activeTopic === tf.id;
-                return (
-                  <button
-                    key={tf.id}
-                    onClick={() => setActiveTopic(tf.id)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#141B29] text-[#E2C78E] shadow-xs'
-                        : 'bg-[#F7F2E9] text-[#454A54] hover:bg-[#EAE1D2]'
-                    }`}
-                  >
-                    {tf.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Live Count + Quick Jump + Reset */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F0EAE0] text-xs">
-              <span className="text-[#595F6A]">
-                Showing <strong className="text-[#141B29]">{filteredProducts.length}</strong> of{' '}
-                <strong>{PRODUCTS.length}</strong> ready PDF packs
-              </span>
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  onClick={() => jumpToFilter('mandalas', '25', 'animals-birds')}
-                  className="text-[11px] font-bold text-[#1F5E5B] hover:underline cursor-pointer"
-                >
-                  Only Birds &amp; Animals (25)
-                </button>
-                <span className="text-[#D4CCC0]">·</span>
-                <button
-                  onClick={() => jumpToFilter('mandalas', '50', 'all')}
-                  className="text-[11px] font-bold text-[#2E3B6E] hover:underline cursor-pointer"
-                >
-                  All 50-Page Packs
-                </button>
-                <span className="text-[#D4CCC0]">·</span>
-                <button
-                  onClick={() => jumpToFilter('mandalas', '150', 'all')}
-                  className="text-[11px] font-bold text-[#4B3B5C] hover:underline cursor-pointer"
-                >
-                  150-Page Pack
-                </button>
-                {(activeCategory !== 'all' || activeSize !== 'all' || activeTopic !== 'all') && (
-                  <>
-                    <span className="text-[#D4CCC0]">·</span>
-                    <button
-                      onClick={resetFilters}
-                      className="text-[11px] font-extrabold text-[#9B7738] hover:underline cursor-pointer"
-                    >
-                      Reset Filters
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Animated Grid */}
-          {filteredProducts.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-[#E5DDD0] p-12 text-center">
-              <p className="font-serif text-2xl font-bold text-[#141B29] mb-2">
-                No packs match that exact combo yet
-              </p>
-              <p className="text-sm text-[#595F6A] mb-5">
-                Try clearing one filter to see all available sizes &amp; topics.
-              </p>
-              <button
-                onClick={resetFilters}
-                className="bg-[#141B29] text-[#E2C78E] text-xs font-bold px-6 py-2.5 rounded-full cursor-pointer"
+        {/* ORGANIZED COLLECTIONS HUB (Click inside any category to see ALL prices & packs!) */}
+        <section id="shop" className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#E5DDD0]">
+          <AnimatePresence mode="wait">
+            {!openCollection ? (
+              /* ---------- VIEW A: CLEAN 4-COLLECTION HUB ---------- */
+              <motion.div
+                key="hub"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.3 }}
               >
-                Show All {PRODUCTS.length} Packs
-              </button>
-            </div>
-          ) : (
-            <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              <AnimatePresence mode="popLayout">
-                {filteredProducts.map((product, i) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    currency={currency}
-                    index={i}
-                    onLookInside={handleOpenPreview}
-                    onOpenDetails={(p) => setDetailProduct(p)}
-                    onMissingLink={(p) => setLinkNoticeProduct(p)}
-                  />
-                ))}
-              </AnimatePresence>
-            </motion.div>
-          )}
+                <div className="text-center max-w-2xl mx-auto mb-12">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.24em] text-[#9B7738] uppercase mb-2">
+                    <Layers className="w-4 h-4" />
+                    Browse By Collection
+                  </div>
+                  <h2 className="font-serif text-4xl sm:text-5xl font-bold text-[#141B29]">
+                    Choose a <span className="italic text-[#9B7738]">Category</span>
+                  </h2>
+                  <p className="text-sm text-[#595F6A] mt-2">
+                    Instead of scrolling through 42 files at once, click any category below to open
+                    it and view <strong>all packs &amp; all prices cleanly inside!</strong>
+                  </p>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-7">
+                  {COLLECTIONS.map((col, i) => (
+                    <motion.div
+                      key={col.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: i * 0.06 }}
+                      whileHover={{ y: -6 }}
+                      onClick={() => openCollectionView(col.id)}
+                      className="group bg-white rounded-3xl overflow-hidden border border-[#E5DDD0] hover:border-[#C49C56] shadow-[0_10px_30px_rgba(20,27,41,0.07)] hover:shadow-[0_24px_56px_rgba(20,27,41,0.14)] transition-all cursor-pointer flex flex-col"
+                    >
+                      <div className="relative aspect-16/10 overflow-hidden bg-[#F3EDE3] protected-surface">
+                        <img
+                          src={col.cover}
+                          alt={col.title}
+                          draggable={false}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#141B29]/55 via-transparent to-transparent" />
+                        <span
+                          style={{ backgroundColor: col.accent }}
+                          className="absolute top-4 left-4 text-[#E2C78E] text-[10px] font-extrabold tracking-widest px-3 py-1 rounded-full shadow-md"
+                        >
+                          {col.badge}
+                        </span>
+                        <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between text-white">
+                          <span className="text-xs font-bold bg-[#141B29]/80 backdrop-blur-xs px-3 py-1 rounded-full">
+                            {col.countLabel}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div className="p-6 flex-1 flex flex-col">
+                        <h3 className="font-serif text-3xl font-bold text-[#141B29] group-hover:text-[#9B7738] transition-colors mb-2">
+                          {col.title}
+                        </h3>
+                        <p className="text-sm text-[#595F6A] leading-relaxed mb-4">
+                          {col.subtitle}
+                        </p>
+
+                        {/* Price Range Preview Strip */}
+                        <div className="bg-[#F7F2E9] rounded-2xl px-4 py-2.5 border border-[#E5DDD0] mb-5">
+                          <div className="text-[10px] font-extrabold tracking-widest uppercase text-[#9B7738] mb-0.5">
+                            Available Prices Inside
+                          </div>
+                          <div className="text-sm font-extrabold text-[#141B29]">
+                            {currency === 'INR' ? col.priceSummaryInr : col.priceSummaryUsd}
+                          </div>
+                        </div>
+
+                        <div className="mt-auto inline-flex items-center gap-2 text-sm font-extrabold text-[#141B29] group-hover:text-[#9B7738] transition-colors">
+                          Open Collection &amp; View All Prices
+                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+              </motion.div>
+            ) : (
+              /* ---------- VIEW B: INSIDE SELECTED COLLECTION (ALL PRICES & PACKS!) ---------- */
+              <motion.div
+                key={`inside-${openCollection}`}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.3 }}
+              >
+                {/* Top Navigation Back + Quick Switcher */}
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+                  <button
+                    onClick={backToCollections}
+                    className="inline-flex items-center gap-2 bg-white border border-[#D4CCC0] hover:border-[#C49C56] text-[#141B29] text-xs font-bold px-4 py-2.5 rounded-full shadow-xs transition-colors cursor-pointer"
+                  >
+                    <ArrowLeft className="w-4 h-4 text-[#9B7738]" />
+                    All Collections
+                  </button>
+
+                  <div className="flex flex-wrap gap-2">
+                    {COLLECTIONS.map((col) => (
+                      <button
+                        key={col.id}
+                        onClick={() => openCollectionView(col.id)}
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                          openCollection === col.id
+                            ? 'bg-[#141B29] text-[#E2C78E]'
+                            : 'bg-white text-[#595F6A] border border-[#DED6CA] hover:border-[#C49C56]'
+                        }`}
+                      >
+                        {col.title.split(' ')[0]} {col.id === 'planners' ? '2027' : col.id === 'cozy' ? 'Coloring' : ''}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Inside Collection Header + Interactive ALL PRICES Bar */}
+                {currentColDef && (
+                  <div className="bg-white rounded-3xl p-5 sm:p-7 border border-[#C49C56]/45 shadow-sm mb-8 space-y-4">
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                      <div>
+                        <span
+                          style={{ backgroundColor: currentColDef.accent }}
+                          className="inline-block text-[#E2C78E] text-[10px] font-extrabold tracking-widest px-3 py-1 rounded-full mb-2.5"
+                        >
+                          {currentColDef.badge}
+                        </span>
+                        <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#141B29]">
+                          {currentColDef.title}
+                        </h2>
+                        <p className="text-sm text-[#595F6A] mt-1.5 max-w-2xl">
+                          {currentColDef.subtitle}
+                        </p>
+                      </div>
+                      <div className="text-xs font-semibold text-[#595F6A] shrink-0">
+                        Showing <strong className="text-[#141B29] text-sm">{collectionProducts.length}</strong> packs
+                      </div>
+                    </div>
+
+                    {/* Row 1: Clickable ALL PRICES Pills */}
+                    <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[#F0EAE0]">
+                      <span className="text-[11px] font-extrabold tracking-widest uppercase text-[#9B7738] mr-1">
+                        Prices:
+                      </span>
+                      {currentColDef.priceChips.map((chip, idx) => {
+                        const active = activeSize === chip.size;
+                        return (
+                          <button
+                            key={idx}
+                            onClick={() => setActiveSize(chip.size)}
+                            className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                              active
+                                ? 'bg-[#C49C56] text-[#141B29] shadow-xs'
+                                : 'bg-[#F7F2E9] text-[#141B29] hover:bg-[#EAE1D2]'
+                            }`}
+                          >
+                            {currency === 'INR' ? chip.labelInr : chip.labelUsd}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {/* Row 2: Topic Filter Pills (only when collection has multiple topics) */}
+                    {currentColDef.topics.length > 1 && (
+                      <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#F0EAE0]">
+                        <span className="text-[11px] font-extrabold tracking-widest uppercase text-[#9B7738] mr-1">
+                          Topic:
+                        </span>
+                        {TOPIC_FILTERS.filter((tf) => currentColDef.topics.includes(tf.id)).map((tf) => {
+                          const active = activeTopic === tf.id;
+                          return (
+                            <button
+                              key={tf.id}
+                              onClick={() => setActiveTopic(tf.id)}
+                              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                                active
+                                  ? 'bg-[#141B29] text-[#E2C78E]'
+                                  : 'bg-[#F7F2E9] text-[#454A54] hover:bg-[#EAE1D2]'
+                              }`}
+                            >
+                              {tf.label}
+                            </button>
+                          );
+                        })}
+                        {(activeSize !== 'all' || activeTopic !== 'all') && (
+                          <button
+                            onClick={() => {
+                              setActiveSize('all');
+                              setActiveTopic('all');
+                            }}
+                            className="ml-auto text-[11px] font-extrabold text-[#9B7738] hover:underline cursor-pointer"
+                          >
+                            Reset Filter
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
+
+                {/* Product Cards Inside Collection */}
+                {collectionProducts.length === 0 ? (
+                  <div className="bg-white rounded-3xl border border-[#E5DDD0] p-12 text-center">
+                    <p className="font-serif text-2xl font-bold text-[#141B29] mb-2">
+                      No pack matches that exact filter
+                    </p>
+                    <button
+                      onClick={() => {
+                        setActiveSize('all');
+                        setActiveTopic('all');
+                      }}
+                      className="mt-2 bg-[#141B29] text-[#E2C78E] text-xs font-bold px-6 py-2.5 rounded-full cursor-pointer"
+                    >
+                      Show All Prices in This Category
+                    </button>
+                  </div>
+                ) : (
+                  <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <AnimatePresence mode="popLayout">
+                      {collectionProducts.map((product, i) => (
+                        <ProductCard
+                          key={product.id}
+                          product={product}
+                          currency={currency}
+                          index={i}
+                          onLookInside={handleOpenPreview}
+                          onOpenDetails={(p) => setDetailProduct(p)}
+                          onMissingLink={(p) => setLinkNoticeProduct(p)}
+                        />
+                      ))}
+                    </AnimatePresence>
+                  </motion.div>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </section>
 
         {/* Free Lead-Magnet Samplers Strip */}
@@ -477,7 +658,9 @@ export default function App() {
                       </button>
                       <button
                         onClick={() =>
-                          f.buyUrl ? window.open(f.buyUrl, '_blank', 'noopener,noreferrer') : setLinkNoticeProduct(f)
+                          f.buyUrl
+                            ? window.open(f.buyUrl, '_blank', 'noopener,noreferrer')
+                            : setLinkNoticeProduct(f)
                         }
                         className="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2 rounded-full cursor-pointer"
                       >
@@ -574,7 +757,6 @@ export default function App() {
 
       <Footer />
 
-      {/* Product Detail Modal */}
       <ProductDetailModal
         product={detailProduct}
         currency={currency}
@@ -583,7 +765,6 @@ export default function App() {
         onMissingLink={(p) => setLinkNoticeProduct(p)}
       />
 
-      {/* Protected Look-Inside Book Viewer Modal */}
       <SecureBookPreviewModal
         product={previewProduct}
         currency={currency}
@@ -591,7 +772,6 @@ export default function App() {
         onMissingLink={(p) => setLinkNoticeProduct(p)}
       />
 
-      {/* Friendly Checkout Link Setup Notice (shown until user pastes real buyUrl) */}
       <AnimatePresence>
         {linkNoticeProduct && (
           <motion.div
@@ -621,12 +801,12 @@ export default function App() {
                 Checkout Link Ready to Connect
               </h3>
               <p className="text-sm text-[#595F6A] leading-relaxed mb-4">
-                Paste your live SuperProfile, Gumroad, Razorpay, or Etsy URL for{' '}
+                Paste your live PDFCart, SuperProfile, Gumroad, or Etsy URL for{' '}
                 <strong className="text-[#141B29]">{linkNoticeProduct.shortTitle}</strong> inside{' '}
                 <code className="bg-[#F7F2E9] px-1.5 py-0.5 rounded text-xs font-mono text-[#9B7738]">
                   src/data/products.ts
                 </code>{' '}
-                (item id: <code className="font-mono text-xs">{linkNoticeProduct.id}</code>).
+                (id: <code className="font-mono text-xs">{linkNoticeProduct.id}</code>).
               </p>
               <button
                 onClick={() => setLinkNoticeProduct(null)}
