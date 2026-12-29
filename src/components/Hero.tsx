@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, BookOpen, Download, ShieldCheck, Printer, Play } from 'lucide-react';
+import { ArrowRight, Sparkles, BookOpen, Download, ShieldCheck, Printer } from 'lucide-react';
 import { formatPrice, type Currency } from '../utils/format';
 
 interface HeroProps {
@@ -86,16 +86,6 @@ export default function Hero({ currency, onOpenQuickPreview }: HeroProps) {
               <BookOpen className="w-4 h-4 text-[#9B7738]" />
               Look Inside Preview
             </motion.button>
-
-            <motion.a
-              href="#reels"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-2 bg-[#FAF6EE] border border-[#DED6CA] hover:border-[#C49C56] text-[#141B29] font-semibold px-5 py-3.5 rounded-full shadow-xs transition-colors text-sm cursor-pointer"
-            >
-              <Play className="w-3.5 h-3.5 text-[#9B7738] fill-[#9B7738]" />
-              Watch Promo Reels
-            </motion.a>
           </div>
 
           {/* Trust Micro-Row */}

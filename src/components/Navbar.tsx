@@ -11,7 +11,6 @@ interface NavbarProps {
 
 const LINKS = [
   { href: '#shop', label: 'Shop All' },
-  { href: '#reels', label: 'Promo Reels' },
   { href: '#bundles', label: 'Best Value' },
   { href: '#freebies', label: 'Freebies' },
   { href: '#faq', label: 'FAQ' },
