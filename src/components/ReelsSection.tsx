@@ -61,7 +61,7 @@ export default function ReelsSection({ onOpenCollection }: ReelsSectionProps) {
   }, [currentReel?.id]);
 
   const copyCaption = async (reel: ReelItem) => {
-    const text = `${reel.caption}\n\nShop: ${reel.buyUrl || SITE_CONFIG.storeUrl}\nWebsite: ${SITE_CONFIG.websiteUrl}\n\n${reel.hashtags}`;
+    const text = `${reel.caption}\n\n${reel.hashtags}`;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
