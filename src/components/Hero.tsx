@@ -56,10 +56,13 @@ export default function Hero({ currency, onOpenQuickPreview }: HeroProps) {
           </h1>
 
           <p className="text-base sm:text-lg text-[#454A54] max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            Discover <strong className="text-[#141B29]">200 Unique Mandala Drawing Templates</strong>{' '}
-            for crisp black-pen &amp; ink art (plus Dot &amp; Jewel coloring), pure-vector{' '}
-            <strong className="text-[#141B29]">2027 Aesthetic Planners</strong>, and growing
-            creative downloads — preview every book safely inside before you buy.
+            Discover <strong className="text-[#141B29]">200 Unique Mandala Templates</strong> for
+            crisp black-pen, <strong className="text-[#141B29]">pencil drawing &amp; pencil filling</strong>{' '}
+            (plus Dot &amp; Jewel coloring),{' '}
+            <strong className="text-[#141B29]">200 Cozy Bold &amp; Easy Coloring</strong> pages,{' '}
+            <strong className="text-[#141B29]">Kids Drawing Packs</strong>, and pure-vector{' '}
+            <strong className="text-[#141B29]">2027 Aesthetic Planners</strong> — preview every book
+            safely inside before you buy.
           </p>
 
           {/* CTA Buttons */}
@@ -149,7 +152,7 @@ export default function Hero({ currency, onOpenQuickPreview }: HeroProps) {
             <div className="pt-2.5 pb-1 px-2 flex items-center justify-between">
               <div>
                 <div className="font-bold text-sm text-[#141B29]">200 Mandala Drawings</div>
-                <div className="text-[11px] text-[#6B7078]">Black-Pen Art &amp; Jewel Coloring</div>
+                <div className="text-[11px] text-[#6B7078]">Pen, Pencil Filling &amp; Jewel Art</div>
               </div>
               <span className="bg-[#141B29] text-[#E2C78E] text-xs font-bold px-2.5 py-1 rounded-full">
                 From {formatPrice(29, 1.99, currency)}
@@ -168,8 +171,8 @@ export default function Hero({ currency, onOpenQuickPreview }: HeroProps) {
               <Sparkles className="w-4 h-4 text-[#E2C78E]" />
             </div>
             <div className="leading-tight">
-              <div className="text-xs font-bold text-white">520+ Ready Pages</div>
-              <div className="text-[10px] text-[#E2C78E]">Growing Every Month</div>
+              <div className="text-xs font-bold text-white">920+ Ready Pages</div>
+              <div className="text-[10px] text-[#E2C78E]">4 Complete Collections</div>
             </div>
           </motion.div>
         </div>

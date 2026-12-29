@@ -52,7 +52,7 @@ const COLLECTIONS: CollectionDef[] = [
     id: 'mandalas',
     title: 'Unique Mandala Drawings',
     subtitle:
-      '8 signature styles — 7 crisp Black & Pen ink art packs plus the Jewel Coloring edition. Pick 25, 50, 100, 150, or all 200!',
+      '8 signature styles — 7 crisp Black-Pen, Pencil Drawing & Pencil-Filling packs plus the Dot & Jewel Coloring edition. Pick 25, 50, 100, 150, or all 200!',
     badge: '18 PACKS · FREE TO ₹199',
     cover: '/images/covers/m-mix-200.jpg',
     accent: '#141B29',
@@ -117,15 +117,23 @@ const COLLECTIONS: CollectionDef[] = [
     id: 'cozy',
     title: 'Cozy Bold & Easy Coloring',
     subtitle:
-      'Coming soon! 200 chunky-line relaxing everyday scenes — bedrooms, cute cafés, kawaii kitchens, plants & rainy campfires.',
-    badge: 'COMING SOON · 200 PAGES',
-    cover: '/images/store-banner.jpg',
-    accent: '#6E4B2F',
-    priceSummaryInr: 'Planned: ₹29 · ₹49 · ₹99 · ₹199',
-    priceSummaryUsd: 'Planned: $1.99 – $9.99',
-    countLabel: '8 Cozy Themes In Production',
-    priceChips: [{ labelInr: 'Preview Teaser', labelUsd: 'Preview Teaser', size: 'all' }],
-    topics: ['all'],
+      '200 chunky-line relaxing everyday scenes — bedrooms, cute cafés, kawaii kitchens, cozy animals, plants & rainy campfires. Big open marker-friendly spaces!',
+    badge: '18 PACKS · FREE TO ₹199',
+    cover: '/images/covers/c-mix-200.jpg',
+    accent: '#6B4E42',
+    priceSummaryInr: 'Free · ₹29 · ₹49 · ₹99 · ₹149 · ₹199',
+    priceSummaryUsd: 'Free · $1.99 · $3.49 · $5.99 · $7.99 · $9.99',
+    countLabel: '17 Paid + 1 Free Sampler',
+    priceChips: [
+      { labelInr: 'All Cozy Packs', labelUsd: 'All Cozy Packs', size: 'all' },
+      { labelInr: 'Free Sampler', labelUsd: 'Free Sampler', size: 'free' },
+      { labelInr: '₹29 (25 Pg)', labelUsd: '$1.99 (25 Pg)', size: '25' },
+      { labelInr: '₹49 (50 Pg)', labelUsd: '$3.49 (50 Pg)', size: '50' },
+      { labelInr: '₹99 (100 Pg)', labelUsd: '$5.99 (100 Pg)', size: '100' },
+      { labelInr: '₹149 (150 Pg)', labelUsd: '$7.99 (150 Pg)', size: '150' },
+      { labelInr: '₹199 (All 200)', labelUsd: '$9.99 (All 200)', size: '200+' },
+    ],
+    topics: ['all', 'cute', 'animals-birds', 'floral', 'all-styles'],
   },
 ];
 
@@ -136,7 +144,7 @@ const FAQS = [
   },
   {
     q: 'Are the mandalas coloring pages or black-and-white pen drawings?',
-    a: 'Most of our mandala packs (Classic, Animal Silhouettes, Cute Characters, 3D Optical, Origami Spirals, Floral Clusters, and Feather Fans) are crisp black-and-pen drawing & ink art templates — ideal for fineliner tracing, sketching, practicing patterns, or framing in pure black & white! Only our Dot & Ornate Jewel Mandalas pack (Style 08) is designed specifically as a jewel-tone & metallic-pen coloring edition.',
+    a: 'Most of our mandala packs (Classic, Animal Silhouettes, Cute Characters, 3D Optical, Origami Spirals, Floral Clusters, and Feather Fans) are crisp black-pen, pencil drawing & pencil-filling templates — ideal for fineliner tracing, graphite shading, colored-pencil filling, practicing patterns, or framing in pure black & white! Our Dot & Ornate Jewel Mandalas pack (Style 08) is designed specifically as a jewel-tone & metallic-pen coloring edition.',
   },
   {
     q: 'Why can’t I download the preview pages in "Look Inside"?',
@@ -188,6 +196,9 @@ export default function App() {
       if (openCollection === 'planners') {
         return p.category === 'planners' || p.id === 'free-2027-sampler';
       }
+      if (openCollection === 'cozy') {
+        return p.category === 'cozy' || p.id === 'free-cozy-sampler';
+      }
       return p.category === openCollection;
     });
     return base.filter((p) => {
@@ -228,7 +239,7 @@ export default function App() {
           >
             {Array.from({ length: 2 }).map((_, rep) => (
               <span key={rep} className="inline-flex items-center gap-8 pr-8">
-                <span>200 Mandala Ink Drawings</span>
+                <span>200 Mandalas · Pen &amp; Pencil Filling</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
                 <span>Kids Drawing Packs (₹20 – ₹199)</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
@@ -236,9 +247,9 @@ export default function App() {
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
                 <span>Dot &amp; Jewel Coloring Edition</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
-                <span>Protected Look Inside Previews</span>
+                <span>200 Cozy Bold &amp; Easy Pages</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
-                <span>New Downloads Added Regularly</span>
+                <span>4 Live Digital Collections</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
               </span>
             ))}
@@ -281,7 +292,7 @@ export default function App() {
                 sub: 'to ' + formatPrice(199, 9.99, currency) + ' · 17 packs + Free Sampler',
                 highlight: true,
                 points: [
-                  '7 crisp B&W pen art styles + Jewel Coloring',
+                  '7 pen, pencil drawing & filling styles + Jewel',
                   'Pick 25, 50, 100, 150, or All 200 designs',
                   'Protected Look Inside for every single pack',
                 ],
@@ -387,8 +398,7 @@ export default function App() {
                     Choose a <span className="italic text-[#9B7738]">Category</span>
                   </h2>
                   <p className="text-sm text-[#595F6A] mt-2">
-                    Instead of scrolling through 42 files at once, click any category below to open
-                    it and view <strong>all packs &amp; all prices cleanly inside!</strong>
+                    Instead of scrolling through 59 files at once, click any of our <strong>4 digital product collections</strong> below to view <strong>all packs &amp; all prices cleanly inside!</strong>
                   </p>
                 </div>
 
@@ -629,7 +639,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-3 gap-6">
               {freebies.map((f) => (
                 <motion.div
                   key={f.id}
