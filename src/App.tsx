@@ -98,18 +98,17 @@ const COLLECTIONS: CollectionDef[] = [
     title: '2027 Aesthetic Planners',
     subtitle:
       'Pure infinite-DPI vector PDFs with exact 2027 dates. 4 luxury themes (70 pages each) plus 4 focused mini packs — print or GoodNotes ready!',
-    badge: '10 PACKS · FREE TO ₹249',
+    badge: '9 PACKS · FREE TO ₹99',
     cover: '/images/planner-hero.jpg',
     accent: '#3D352E',
-    priceSummaryInr: 'Free · ₹49 · ₹149 · ₹249',
-    priceSummaryUsd: 'Free · $2.99 · $6.99 · $11.99',
-    countLabel: '4 Minis + 4 Themes + Mega + Free',
+    priceSummaryInr: 'Free · ₹29 · ₹99',
+    priceSummaryUsd: 'Free · $1.99 · $5.99',
+    countLabel: '4 Minis + 4 Themes + Free',
     priceChips: [
       { labelInr: 'All Planners', labelUsd: 'All Planners', size: 'all' },
       { labelInr: 'Free Sampler', labelUsd: 'Free Sampler', size: 'free' },
-      { labelInr: '₹49 Mini (8–16 Pg)', labelUsd: '$2.99 Mini', size: 'mini' },
-      { labelInr: '₹149 Full (70 Pg)', labelUsd: '$6.99 Full', size: '70' },
-      { labelInr: '₹249 All 4 Themes', labelUsd: '$11.99 All 4', size: '200+' },
+      { labelInr: '₹29 Mini (8–16 Pg)', labelUsd: '$1.99 Mini', size: 'mini' },
+      { labelInr: '₹99 Full (70 Pg)', labelUsd: '$5.99 Full', size: '70' },
     ],
     topics: ['all', 'calendar-study', 'budget-habits', 'all-styles'],
   },
@@ -301,12 +300,12 @@ export default function App() {
               {
                 badge: 'NEW YEAR 2027',
                 title: '2027 Life Planners',
-                price: formatPrice(49, 2.99, currency),
-                sub: 'to ' + formatPrice(249, 11.99, currency) + ' · 4 luxury themes',
+                price: formatPrice(29, 1.99, currency),
+                sub: 'to ' + formatPrice(99, 5.99, currency) + ' · 4 luxury themes',
                 highlight: false,
                 points: [
                   'Exact 2027 dated pure-vector PDFs',
-                  '₹49 minis · ₹149 full · ₹249 all 4',
+                  '₹29 mini packs · ₹99 full planners',
                   'Print on A4 or use on GoodNotes',
                 ],
                 col: 'planners' as CollectionKey,
@@ -411,7 +410,7 @@ export default function App() {
                     Choose a <span className="italic text-[#9B7738]">Category</span>
                   </h2>
                   <p className="text-sm text-[#595F6A] mt-2">
-                    Instead of scrolling through 59 files at once, click any of our <strong>4 digital product collections</strong> below to view <strong>all packs &amp; all prices cleanly inside!</strong>
+                    Instead of scrolling through 58 files at once, click any of our <strong>4 digital product collections</strong> below to view <strong>all packs &amp; all prices cleanly inside!</strong>
                   </p>
                 </div>
 

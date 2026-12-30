@@ -128,7 +128,7 @@ export default function Hero({ currency, onOpenQuickPreview }: HeroProps) {
             />
             <div className="pt-2.5 pb-1 px-2 flex items-center justify-between text-xs">
               <span className="font-bold text-[#141B29]">2027 Planners</span>
-              <span className="font-bold text-[#9B7738]">From {formatPrice(49, 2.99, currency)}</span>
+              <span className="font-bold text-[#9B7738]">From {formatPrice(29, 1.99, currency)}</span>
             </div>
           </motion.div>
 
