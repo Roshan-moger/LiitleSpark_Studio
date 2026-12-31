@@ -6,7 +6,6 @@ import { SITE_CONFIG } from '../data/siteConfig';
 const LINKS = [
   { href: '#shop', label: 'Shop All' },
   { href: '#bundles', label: 'Best Value' },
-  { href: '#watch', label: 'Watch' },
   { href: '#freebies', label: 'Freebies' },
   { href: '#faq', label: 'FAQ' },
 ];

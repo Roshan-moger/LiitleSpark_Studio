@@ -21,7 +21,6 @@ import Hero from './components/Hero';
 import ProductCard from './components/ProductCard';
 import ProductDetailModal from './components/ProductDetailModal';
 import SecureBookPreviewModal from './components/SecureBookPreviewModal';
-import WatchReels from './components/WatchReels';
 import Footer from './components/Footer';
 import {
   PRODUCTS,
@@ -369,9 +368,6 @@ export default function App() {
             ))}
           </div>
         </section>
-
-        {/* Promo videos */}
-        <WatchReels onLookInside={handleOpenPreview} />
 
         {/* ORGANIZED COLLECTIONS HUB (Click inside any category to see ALL prices & packs!) */}
         <section id="shop" className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#E5DDD0]">
