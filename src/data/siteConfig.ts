@@ -16,14 +16,14 @@ export const SITE_CONFIG = {
 
   // Paste your real profile links below:
   socials: {
-    instagram: 'https://instagram.com/',
-    facebook: 'https://facebook.com/',
+    instagram: 'https://www.instagram.com/toon.verse.tales',
+    facebook: 'https://www.facebook.com/share/1GFwu4Njgd/',
     youtube: 'https://youtube.com/',
-    whatsapp: 'https://wa.me/', // e.g. 'https://wa.me/9198XXXXXXXX'
+    whatsapp: 'https://wa.me/918970035508',
     pdfcart: 'https://pdfcart.in/@roshanmoger',
     etsy: 'https://etsy.com/',
     gumroad: 'https://gumroad.com/',
-    email: 'hello@littlesparkstudio.in',
+    email: 'roshanmoger502@gmail.com',
   },
 
   // Main hero store banner fallback (used in OG / Hero)

@@ -9,7 +9,7 @@ import {
   ChevronDown,
   Gift,
   Check,
-  Link2,
+  MessageCircle,
   X,
   Star,
   ArrowLeft,
@@ -22,6 +22,7 @@ import ProductCard from './components/ProductCard';
 import ProductDetailModal from './components/ProductDetailModal';
 import SecureBookPreviewModal from './components/SecureBookPreviewModal';
 import Footer from './components/Footer';
+import { SITE_CONFIG } from './data/siteConfig';
 import {
   PRODUCTS,
   TOPIC_FILTERS,
@@ -804,25 +805,26 @@ export default function App() {
                 <X className="w-4 h-4" />
               </button>
               <div className="w-11 h-11 rounded-2xl bg-[#141B29] text-[#E2C78E] flex items-center justify-center mb-4">
-                <Link2 className="w-5 h-5" />
+                <MessageCircle className="w-5 h-5" />
               </div>
               <h3 className="font-serif text-2xl font-bold text-[#141B29] mb-2">
-                Checkout Link Ready to Connect
+                Get It on WhatsApp
               </h3>
               <p className="text-sm text-[#595F6A] leading-relaxed mb-4">
-                Paste your live PDFCart, SuperProfile, Gumroad, or Etsy URL for{' '}
-                <strong className="text-[#141B29]">{linkNoticeProduct.shortTitle}</strong> inside{' '}
-                <code className="bg-[#F7F2E9] px-1.5 py-0.5 rounded text-xs font-mono text-[#9B7738]">
-                  src/data/products.ts
-                </code>{' '}
-                (id: <code className="font-mono text-xs">{linkNoticeProduct.id}</code>).
+                Send us a quick message and we&rsquo;ll share{' '}
+                <strong className="text-[#141B29]">{linkNoticeProduct.shortTitle}</strong> with you.
               </p>
-              <button
+              <a
+                href={`${SITE_CONFIG.socials.whatsapp}?text=${encodeURIComponent(
+                  `Hi LittleSpark Studio! I would like: ${linkNoticeProduct.title}`,
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => setLinkNoticeProduct(null)}
-                className="w-full py-2.5 rounded-full bg-[#141B29] text-[#E2C78E] text-sm font-bold cursor-pointer"
+                className="block text-center w-full py-2.5 rounded-full bg-[#141B29] text-[#E2C78E] text-sm font-bold cursor-pointer"
               >
-                Got It
-              </button>
+                Message on WhatsApp
+              </a>
             </motion.div>
           </motion.div>
         )}

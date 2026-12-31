@@ -1,4 +1,4 @@
-import { Sparkles, Instagram, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
+import { Sparkles, Instagram, Facebook, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 export default function Footer() {
@@ -34,6 +34,17 @@ export default function Footer() {
             >
               <Instagram className="w-4 h-4" />
             </a>
+            {SITE_CONFIG.socials.facebook && (
+              <a
+                href={SITE_CONFIG.socials.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-2.5 rounded-full bg-white/10 hover:bg-[#C49C56] hover:text-[#141B29] transition-colors"
+                aria-label="Facebook"
+              >
+                <Facebook className="w-4 h-4" />
+              </a>
+            )}
             <a
               href={SITE_CONFIG.socials.whatsapp}
               target="_blank"
