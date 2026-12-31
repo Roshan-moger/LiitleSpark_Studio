@@ -687,7 +687,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'The #1 viral chunky-outline coloring book! ALL 8 cozy themes × 25 adorable marker-friendly scenes = 200 relaxing pages with big open shapes.',
     highlights: ['All 8 cozy themes × 25 pages = 200 total', 'Thick rounded outlines ideal for alcohol markers', 'Cover, TOC, marker guide & 8 dividers included'],
     format: 'A4 High-Res PDF · Print or Tablet',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/200-cozy-colouring-pages-master-collection-8-the',
     featured: true,
   },
   {
@@ -708,7 +708,7 @@ export const PRODUCTS: ProductItem[] = [
     description: '150 cozy chunky-line coloring pages balanced evenly across all 8 relaxing themes!',
     highlights: ['18–19 cute pages from every cozy theme', '161 total pages with TOC & dividers', 'Under ₹1 per page'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/150-cozy-colouring-pages-collector-pack-8-themes',
   },
   {
     id: 'cozy-100-bestseller',
@@ -728,7 +728,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'Our popular 100-page cozy coloring mix across all 8 themes — finish a cute page in 15 minutes!',
     highlights: ['12–13 designs per cozy theme', 'Pure white ink-friendly A4 pages', 'Marker & crayon friendly'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/100-cozy-colouring-pages-big-pack-8-themes',
   },
   {
     id: 'cozy-50-starter',
@@ -748,7 +748,7 @@ export const PRODUCTS: ProductItem[] = [
     description: '50 adorable cozy coloring pages mixed evenly across all 8 themes for just ₹49!',
     highlights: ['6–7 scenes from each cozy theme', '61 total pages with dividers', 'Great weekend gift'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/50-cozy-colouring-pages-starter-pack-8-themes',
   },
   {
     id: 'cozy-25-sampler-mix',
@@ -768,7 +768,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'A pocket taste of all 8 cozy themes in one ₹29 printable book!',
     highlights: ['3–4 cute scenes from every theme', '36 total pages with marker guide', 'Reprint favorites anytime'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/25-cozy-colouring-pages-sampler-8-themes',
   },
   {
     id: 'c-combo-home',
@@ -788,7 +788,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'All 25 Cozy Bedrooms & Reading Nooks + All 25 Self-Care & Spa Day scenes in one calming book!',
     highlights: ['50 ultra-cozy evening coloring scenes', 'Section dividers & marker tips', 'Pure white A4 printable'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/cozy-home-and-self-care-bundle-50-bold-and-easy',
   },
   {
     id: 'c-combo-cafe',
@@ -808,7 +808,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'For foodies! All 25 Cute Café & Bakery scenes + All 25 Kawaii Kitchen & Cooking scenes.',
     highlights: ['Lattes, croissants, boba, ramen & pancakes', 'Chunky bold easy lines', '55 printable pages'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/cute-cafe-and-kawaii-kitchen-bundle-50-bold-and',
   },
   {
     id: 'c-combo-cute',
@@ -828,7 +828,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'All 25 Cozy Animals Daily Life + All 25 Cute Shops & Streets scenes together!',
     highlights: ['Bears baking, cats painting, flower shops', 'Fun for teens, adults & kids', '55 printable pages'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/cute-animals-and-storybook-shops-bundle-50-bold',
   },
   {
     id: 'c-combo-wild',
@@ -848,7 +848,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'All 25 Plant Corners & Windows + All 25 Rainy Day & Campfire cozy scenes!',
     highlights: ['Sunlit greenery, starry tents & cabins', 'Perfect with sage & amber markers', '55 printable pages'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/plant-corners-and-rainy-campfires-bundle-50-bold',
   },
   {
     id: 'c-pack-br',
@@ -868,7 +868,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'Rainy window beds, fairy-light reading nooks, attic canopies & fluffy quilts.',
     highlights: ['25 cozy bedroom scenes', 'Chunky bold easy lines', 'Marker guide included'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/cozy-bedrooms-and-nooks-colouring-pages-25-bold',
   },
   {
     id: 'c-pack-cb',
@@ -888,7 +888,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'Foamy lattes, flaky croissants, boba tea bars, strawberry cakes & bakery counters.',
     highlights: ['25 café & bakery scenes', 'Big open shapes for markers', 'Reprint forever'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/cute-cafe-and-bakery-colouring-pages-25-bold-and',
   },
   {
     id: 'c-pack-kk',
@@ -908,7 +908,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'Steaming ramen bowls, pancake stacks, bento boxes, pizza boards & whistling kettles.',
     highlights: ['25 cute cooking scenes', 'Chunky bold easy lines', 'Zero text or clutter'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/kawaii-kitchen-and-cooking-colouring-pages-25-bo',
   },
   {
     id: 'c-pack-ca',
@@ -928,7 +928,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'Bear baking cupcakes, frog reading, cat painting, bunny gardening & capybara spa!',
     highlights: ['25 adorable cozy animal scenes', 'Instant favorite for all ages', '28 printable pages'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/cozy-animals-daily-life-colouring-pages-25-bold',
   },
   {
     id: 'c-pack-pl',
@@ -948,7 +948,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'Sunny windowsills, hanging pothos, glasshouses, watering cans & garden gates.',
     highlights: ['25 serene botanical scenes', 'Relaxing pastel-green coloring', '28 printable pages'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/plant-corners-and-windows-colouring-pages-25-bol',
   },
   {
     id: 'c-pack-sc',
@@ -968,7 +968,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'Bubble baths, skincare trays, glowing candles, knit socks & herbal tea nights.',
     highlights: ['25 soothing self-care pages', 'Big open easy coloring shapes', '28 printable pages'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/self-care-and-spa-days-colouring-pages-25-bold-a',
   },
   {
     id: 'c-pack-cs',
@@ -988,7 +988,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'Corner flower shops, cozy bookshops, ice-cream carts, bakeries & night lantern alleys.',
     highlights: ['25 storybook storefront scenes', 'Pure white A4 printable', '28 printable pages'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/cute-shops-and-streets-colouring-pages-25-bold-a',
   },
   {
     id: 'c-pack-rc',
@@ -1008,7 +1008,7 @@ export const PRODUCTS: ProductItem[] = [
     description: 'Starry A-frame tents, crackling campfires, cabin porches, paper boats & snowy chalets.',
     highlights: ['25 atmospheric cozy scenes', 'Marker & pencil friendly', '28 printable pages'],
     format: 'A4 High-Res PDF',
-    buyUrl: '',
+    buyUrl: 'https://pdfcart.in/p/rainy-day-and-campfire-colouring-pages-25-bold-a',
   },
   {
     id: 'free-cozy-sampler',

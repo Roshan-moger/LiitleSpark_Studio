@@ -168,7 +168,7 @@ export default function Hero({ onOpenQuickPreview }: HeroProps) {
             </div>
             <div className="leading-tight">
               <div className="text-xs font-bold text-white">4 Planner Themes</div>
-              <div className="text-[10px] text-[#E2C78E]">Mandalas, Kids &amp; Planners</div>
+              <div className="text-[10px] text-[#E2C78E]">Mandalas, Kids, Cozy &amp; Planners</div>
             </div>
           </motion.div>
         </div>

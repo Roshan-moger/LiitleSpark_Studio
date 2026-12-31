@@ -112,14 +112,13 @@ const COLLECTIONS: CollectionDef[] = [
     title: 'Cozy Bold & Easy Coloring',
     subtitle:
       '200 chunky-line relaxing everyday scenes — bedrooms, cute cafés, kawaii kitchens, cozy animals, plants & rainy campfires. Big open marker-friendly spaces!',
-    badge: '18 PACKS · FREE TO ₹199',
+    badge: '17 LIVE PACKS · ₹29 TO ₹199',
     cover: '/images/covers/c-mix-200.jpg',
     accent: '#6B4E42',
-    priceSummary: 'Free · ₹29 · ₹49 · ₹99 · ₹149 · ₹199',
-    countLabel: '17 Paid + 1 Free Sampler',
+    priceSummary: '₹29 · ₹49 · ₹99 · ₹149 · ₹199',
+    countLabel: '8 Themes + 4 Combos + 5 Big Packs',
     priceChips: [
       { label: 'All Cozy Packs', size: 'all' },
-      { label: 'Free Sampler', size: 'free' },
       { label: '₹29 (25 Pg)', size: '25' },
       { label: '₹49 (50 Pg)', size: '50' },
       { label: '₹99 (100 Pg)', size: '100' },
@@ -129,10 +128,6 @@ const COLLECTIONS: CollectionDef[] = [
     topics: ['all', 'cute', 'animals-birds', 'floral', 'all-styles'],
   },
 ];
-
-// Cozy stays hidden until its buy links are added in products.ts
-const VISIBLE_COLLECTIONS = new Set<CollectionKey>(['mandalas', 'kids', 'planners']);
-const ACTIVE_COLLECTIONS = COLLECTIONS.filter((c) => VISIBLE_COLLECTIONS.has(c.id));
 
 const FAQS = [
   {
@@ -193,7 +188,7 @@ export default function App() {
         return p.category === 'planners' || p.id === 'free-2027-sampler';
       }
       if (openCollection === 'cozy') {
-        return p.category === 'cozy' || p.id === 'free-cozy-sampler';
+        return p.category === 'cozy';
       }
       return p.category === openCollection;
     });
@@ -204,7 +199,7 @@ export default function App() {
     });
   }, [openCollection, activeSize, activeTopic]);
 
-  const currentColDef = ACTIVE_COLLECTIONS.find((c) => c.id === openCollection) || null;
+  const currentColDef = COLLECTIONS.find((c) => c.id === openCollection) || null;
   const freebies = useMemo(() => PRODUCTS.filter((p) => p.id === 'free-2027-sampler'), []);
 
   const handleOpenPreview = (p: ProductItem) => {
@@ -237,6 +232,8 @@ export default function App() {
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
                 <span>Kids Drawing Packs (₹20 – ₹199)</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
+                <span>Cozy Coloring · 8 Themes (₹29 – ₹199)</span>
+                <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
                 <span>Minimal Beige · Sage · Lavender · Midnight Gold</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
                 <span>₹99 Full 70-Page Planner · ₹29 Mini Packs</span>
@@ -262,7 +259,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
             {[
               {
                 badge: 'NOW LIVE · 8 STYLES',
@@ -302,6 +299,19 @@ export default function App() {
                   'Print on A4 or use on GoodNotes',
                 ],
                 col: 'planners' as CollectionKey,
+              },
+              {
+                badge: 'NOW LIVE · 8 THEMES',
+                title: 'Cozy Coloring',
+                price: formatPrice(29),
+                sub: 'to ' + formatPrice(199) + ' · 17 live packs & bundles',
+                highlight: false,
+                points: [
+                  '8 single-theme ₹29 packs (25 pages)',
+                  '4 combos at ₹49 · big packs up to 200',
+                  'Bold & easy lines for markers',
+                ],
+                col: 'cozy' as CollectionKey,
               },
             ].map((tier, i) => (
               <motion.div
@@ -390,12 +400,12 @@ export default function App() {
                     Choose a <span className="italic text-[#9B7738]">Category</span>
                   </h2>
                   <p className="text-sm text-[#595F6A] mt-2">
-                    Pick <strong>Mandalas</strong>, <strong>Kids Drawing Templates</strong> or <strong>2027 Aesthetic Planners</strong> to view all packs, colors &amp; prices inside!
+                    Pick <strong>Mandalas</strong>, <strong>Kids Drawing Templates</strong>, <strong>2027 Aesthetic Planners</strong> or <strong>Cozy Coloring</strong> to view all packs, colors &amp; prices inside!
                   </p>
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
-                  {ACTIVE_COLLECTIONS.map((col, i) => (
+                <div className="grid md:grid-cols-2 gap-7">
+                  {COLLECTIONS.map((col, i) => (
                     <motion.div
                       key={col.id}
                       initial={{ opacity: 0, y: 20 }}
@@ -474,7 +484,7 @@ export default function App() {
                   </button>
 
                   <div className="flex flex-wrap gap-2">
-                    {ACTIVE_COLLECTIONS.map((col) => (
+                    {COLLECTIONS.map((col) => (
                       <button
                         key={col.id}
                         onClick={() => openCollectionView(col.id)}
