@@ -2,21 +2,16 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sparkles, ShoppingBag } from 'lucide-react';
 import { SITE_CONFIG } from '../data/siteConfig';
-import type { Currency } from '../utils/format';
-
-interface NavbarProps {
-  currency: Currency;
-  onToggleCurrency: () => void;
-}
 
 const LINKS = [
   { href: '#shop', label: 'Shop All' },
   { href: '#bundles', label: 'Best Value' },
+  { href: '#watch', label: 'Watch' },
   { href: '#freebies', label: 'Freebies' },
   { href: '#faq', label: 'FAQ' },
 ];
 
-export default function Navbar({ currency, onToggleCurrency }: NavbarProps) {
+export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -77,31 +72,6 @@ export default function Navbar({ currency, onToggleCurrency }: NavbarProps) {
 
           {/* Right Controls */}
           <div className="flex items-center gap-2.5">
-            <button
-              onClick={onToggleCurrency}
-              title="Switch Currency"
-              className="flex items-center bg-white border border-[#D4CCC0] rounded-full p-0.5 text-[11px] font-bold shadow-xs hover:border-[#C49C56] transition-colors cursor-pointer"
-            >
-              <span
-                className={`px-2.5 py-1 rounded-full transition-colors ${
-                  currency === 'INR'
-                    ? 'bg-[#141B29] text-[#E2C78E]'
-                    : 'text-[#6B7078]'
-                }`}
-              >
-                ₹ INR
-              </span>
-              <span
-                className={`px-2.5 py-1 rounded-full transition-colors ${
-                  currency === 'USD'
-                    ? 'bg-[#141B29] text-[#E2C78E]'
-                    : 'text-[#6B7078]'
-                }`}
-              >
-                $ USD
-              </span>
-            </button>
-
             <a
               href={SITE_CONFIG.storeUrl}
               target="_blank"

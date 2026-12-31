@@ -21,6 +21,7 @@ import Hero from './components/Hero';
 import ProductCard from './components/ProductCard';
 import ProductDetailModal from './components/ProductDetailModal';
 import SecureBookPreviewModal from './components/SecureBookPreviewModal';
+import WatchReels from './components/WatchReels';
 import Footer from './components/Footer';
 import {
   PRODUCTS,
@@ -29,7 +30,7 @@ import {
   type TopicFilter,
   type ProductItem,
 } from './data/products';
-import { formatPrice, type Currency } from './utils/format';
+import { formatPrice } from './utils/format';
 
 type CollectionKey = 'mandalas' | 'kids' | 'planners' | 'cozy' | 'freebies';
 
@@ -40,9 +41,8 @@ interface CollectionDef {
   badge: string;
   cover: string;
   accent: string;
-  priceSummaryInr: string;
-  priceSummaryUsd: string;
-  priceChips: { labelInr: string; labelUsd: string; size: SizeFilter; topic?: TopicFilter }[];
+  priceSummary: string;
+  priceChips: { label: string; size: SizeFilter; topic?: TopicFilter }[];
   countLabel: string;
   topics: TopicFilter[];
 }
@@ -53,20 +53,18 @@ const COLLECTIONS: CollectionDef[] = [
     title: 'Unique Mandala Drawings',
     subtitle:
       '8 signature styles — 7 crisp Black-Pen, Pencil Drawing & Pencil-Filling packs plus the Dot & Jewel Coloring edition. Pick 25, 50, 100, 150, or all 200!',
-    badge: '18 PACKS · FREE TO ₹199',
+    badge: '17 LIVE PACKS · ₹29 TO ₹199',
     cover: '/images/covers/m-mix-200.jpg',
     accent: '#141B29',
-    priceSummaryInr: 'Free · ₹29 · ₹49 · ₹99 · ₹149 · ₹199',
-    priceSummaryUsd: 'Free · $1.99 · $3.49 · $5.99 · $7.99 · $9.99',
-    countLabel: '17 Paid + 1 Free Sampler',
+    priceSummary: '₹29 · ₹49 · ₹99 · ₹149 · ₹199',
+    countLabel: '8 Styles + 4 Combos + 5 Big Packs',
     priceChips: [
-      { labelInr: 'All Mandalas', labelUsd: 'All Mandalas', size: 'all' },
-      { labelInr: 'Free Sampler', labelUsd: 'Free Sampler', size: 'free' },
-      { labelInr: '₹29 (25 Pg)', labelUsd: '$1.99 (25 Pg)', size: '25' },
-      { labelInr: '₹49 (50 Pg)', labelUsd: '$3.49 (50 Pg)', size: '50' },
-      { labelInr: '₹99 (100 Pg)', labelUsd: '$5.99 (100 Pg)', size: '100' },
-      { labelInr: '₹149 (150 Pg)', labelUsd: '$7.99 (150 Pg)', size: '150' },
-      { labelInr: '₹199 (All 200)', labelUsd: '$9.99 (All 200)', size: '200+' },
+      { label: 'All Mandalas', size: 'all' },
+      { label: '₹29 (25 Pg)', size: '25' },
+      { label: '₹49 (50 Pg)', size: '50' },
+      { label: '₹99 (100 Pg)', size: '100' },
+      { label: '₹149 (150 Pg)', size: '150' },
+      { label: '₹199 (All 200)', size: '200+' },
     ],
     topics: ['all', 'animals-birds', 'cute', 'floral', '3d-origami', 'classic-jewel', 'wall-art', 'all-styles'],
   },
@@ -78,18 +76,17 @@ const COLLECTIONS: CollectionDef[] = [
     badge: '13 LIVE PACKS · ₹20 TO ₹199',
     cover: '/images/covers/k-bundle-207.jpg',
     accent: '#1F5E5B',
-    priceSummaryInr: '₹20 · ₹49 · ₹75 · ₹99 · ₹149 · ₹199',
-    priceSummaryUsd: '$1.49 · $2.99 · $3.99 · $4.99 · $6.99 · $9.99',
+    priceSummary: '₹20 · ₹49 · ₹75 · ₹99 · ₹149 · ₹199',
     countLabel: '8 Single ₹20 Packs + 5 Bundles',
     priceChips: [
-      { labelInr: 'All Kids Packs', labelUsd: 'All Kids Packs', size: 'all' },
-      { labelInr: '₹20 Activities (20 Pg)', labelUsd: '$1.49 (20 Pg)', size: 'mini' },
-      { labelInr: '₹20 Single (24–38 Pg)', labelUsd: '$1.49 Single', size: '25' },
-      { labelInr: '₹49 (50 Pg)', labelUsd: '$2.99 (50 Pg)', size: '50' },
-      { labelInr: '₹75 (75 Pg)', labelUsd: '$3.99 (75 Pg)', size: '75' },
-      { labelInr: '₹99 (100 Pg)', labelUsd: '$4.99 (100 Pg)', size: '100' },
-      { labelInr: '₹149 (150 Pg)', labelUsd: '$6.99 (150 Pg)', size: '150' },
-      { labelInr: '₹199 (All 207)', labelUsd: '$9.99 (All 207)', size: '200+' },
+      { label: 'All Kids Packs', size: 'all' },
+      { label: '₹20 Activities (20 Pg)', size: 'mini' },
+      { label: '₹20 Single (24–38 Pg)', size: '25' },
+      { label: '₹49 (50 Pg)', size: '50' },
+      { label: '₹75 (75 Pg)', size: '75' },
+      { label: '₹99 (100 Pg)', size: '100' },
+      { label: '₹149 (150 Pg)', size: '150' },
+      { label: '₹199 (All 207)', size: '200+' },
     ],
     topics: ['all', 'animals-birds', 'cute', 'floral', 'all-styles'],
   },
@@ -101,14 +98,13 @@ const COLLECTIONS: CollectionDef[] = [
     badge: '9 PACKS · FREE TO ₹99',
     cover: '/images/planner-hero.jpg',
     accent: '#3D352E',
-    priceSummaryInr: 'Free · ₹29 · ₹99',
-    priceSummaryUsd: 'Free · $1.99 · $5.99',
+    priceSummary: 'Free · ₹29 · ₹99',
     countLabel: '4 Minis + 4 Themes + Free',
     priceChips: [
-      { labelInr: 'All Planners', labelUsd: 'All Planners', size: 'all' },
-      { labelInr: 'Free Sampler', labelUsd: 'Free Sampler', size: 'free' },
-      { labelInr: '₹29 Mini (8–16 Pg)', labelUsd: '$1.99 Mini', size: 'mini' },
-      { labelInr: '₹99 Full (70 Pg)', labelUsd: '$5.99 Full', size: '70' },
+      { label: 'All Planners', size: 'all' },
+      { label: 'Free Sampler', size: 'free' },
+      { label: '₹29 Mini (8–16 Pg)', size: 'mini' },
+      { label: '₹99 Full (70 Pg)', size: '70' },
     ],
     topics: ['all', 'calendar-study', 'budget-habits', 'all-styles'],
   },
@@ -120,21 +116,24 @@ const COLLECTIONS: CollectionDef[] = [
     badge: '18 PACKS · FREE TO ₹199',
     cover: '/images/covers/c-mix-200.jpg',
     accent: '#6B4E42',
-    priceSummaryInr: 'Free · ₹29 · ₹49 · ₹99 · ₹149 · ₹199',
-    priceSummaryUsd: 'Free · $1.99 · $3.49 · $5.99 · $7.99 · $9.99',
+    priceSummary: 'Free · ₹29 · ₹49 · ₹99 · ₹149 · ₹199',
     countLabel: '17 Paid + 1 Free Sampler',
     priceChips: [
-      { labelInr: 'All Cozy Packs', labelUsd: 'All Cozy Packs', size: 'all' },
-      { labelInr: 'Free Sampler', labelUsd: 'Free Sampler', size: 'free' },
-      { labelInr: '₹29 (25 Pg)', labelUsd: '$1.99 (25 Pg)', size: '25' },
-      { labelInr: '₹49 (50 Pg)', labelUsd: '$3.49 (50 Pg)', size: '50' },
-      { labelInr: '₹99 (100 Pg)', labelUsd: '$5.99 (100 Pg)', size: '100' },
-      { labelInr: '₹149 (150 Pg)', labelUsd: '$7.99 (150 Pg)', size: '150' },
-      { labelInr: '₹199 (All 200)', labelUsd: '$9.99 (All 200)', size: '200+' },
+      { label: 'All Cozy Packs', size: 'all' },
+      { label: 'Free Sampler', size: 'free' },
+      { label: '₹29 (25 Pg)', size: '25' },
+      { label: '₹49 (50 Pg)', size: '50' },
+      { label: '₹99 (100 Pg)', size: '100' },
+      { label: '₹149 (150 Pg)', size: '150' },
+      { label: '₹199 (All 200)', size: '200+' },
     ],
     topics: ['all', 'cute', 'animals-birds', 'floral', 'all-styles'],
   },
 ];
+
+// Cozy stays hidden until its buy links are added in products.ts
+const VISIBLE_COLLECTIONS = new Set<CollectionKey>(['mandalas', 'kids', 'planners']);
+const ACTIVE_COLLECTIONS = COLLECTIONS.filter((c) => VISIBLE_COLLECTIONS.has(c.id));
 
 const FAQS = [
   {
@@ -154,13 +153,12 @@ const FAQS = [
     a: 'Yes! Once you purchase a pack, keep the PDF saved forever and reprint your favorite templates or 2027 sheets as many times as you like for personal or classroom use.',
   },
   {
-    q: 'Which countries and payment methods are supported?',
-    a: 'Switch currency anytime in the top bar between ₹ INR (UPI / GPay / PhonePe / Cards via PDFCart / SuperProfile) and $ USD (Cards / PayPal via Gumroad or Etsy).',
+    q: 'How do I pay?',
+    a: 'All prices are in ₹ INR. You pay securely on PDFCart and your PDF is ready to download right after payment.',
   },
 ];
 
 export default function App() {
-  const [currency, setCurrency] = useState<Currency>('INR');
   const [openCollection, setOpenCollection] = useState<CollectionKey | null>(null);
   const [activeSize, setActiveSize] = useState<SizeFilter>('all');
   const [activeTopic, setActiveTopic] = useState<TopicFilter>('all');
@@ -190,7 +188,7 @@ export default function App() {
     if (!openCollection) return [];
     const base = PRODUCTS.filter((p) => {
       if (openCollection === 'mandalas') {
-        return p.category === 'mandalas' || p.id === 'free-mandala-sampler';
+        return p.category === 'mandalas';
       }
       if (openCollection === 'planners') {
         return p.category === 'planners' || p.id === 'free-2027-sampler';
@@ -207,8 +205,8 @@ export default function App() {
     });
   }, [openCollection, activeSize, activeTopic]);
 
-  const currentColDef = COLLECTIONS.find((c) => c.id === openCollection) || null;
-  const freebies = useMemo(() => PRODUCTS.filter((p) => p.category === 'freebies'), []);
+  const currentColDef = ACTIVE_COLLECTIONS.find((c) => c.id === openCollection) || null;
+  const freebies = useMemo(() => PRODUCTS.filter((p) => p.id === 'free-2027-sampler'), []);
 
   const handleOpenPreview = (p: ProductItem) => {
     setDetailProduct(null);
@@ -217,16 +215,12 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F2E9] text-[#141B29]">
-      <Navbar
-        currency={currency}
-        onToggleCurrency={() => setCurrency((c) => (c === 'INR' ? 'USD' : 'INR'))}
-      />
+      <Navbar />
 
       <main className="flex-1 no-print">
         {/* Hero */}
         <Hero
-          currency={currency}
-          onOpenQuickPreview={() => setPreviewProduct(PRODUCTS[0])}
+          onOpenQuickPreview={() => setPreviewProduct(PRODUCTS.find((p) => p.id === 'p-theme-beige') || PRODUCTS[0])}
         />
 
         {/* Animated Marquee Strip */}
@@ -238,24 +232,24 @@ export default function App() {
           >
             {Array.from({ length: 2 }).map((_, rep) => (
               <span key={rep} className="inline-flex items-center gap-8 pr-8">
-                <span>200 Mandalas · Pen &amp; Pencil Filling</span>
+                <span>2027 Aesthetic Planners · 4 Colors</span>
+                <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
+                <span>Mandala Packs · 8 Styles (₹29 – ₹199)</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
                 <span>Kids Drawing Packs (₹20 – ₹199)</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
-                <span>2027 Aesthetic Planners</span>
+                <span>Minimal Beige · Sage · Lavender · Midnight Gold</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
-                <span>Dot &amp; Jewel Coloring Edition</span>
+                <span>₹99 Full 70-Page Planner · ₹29 Mini Packs</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
-                <span>200 Cozy Bold &amp; Easy Pages</span>
-                <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
-                <span>4 Live Digital Collections</span>
+                <span>Live Instant Checkout on PDFCart</span>
                 <Sparkles className="w-3.5 h-3.5 text-[#C49C56]" />
               </span>
             ))}
           </motion.div>
         </div>
 
-        {/* Highlight 3-Tier Offer Spotlight */}
+        {/* Highlight Spotlight */}
         <section id="bundles" className="py-14 sm:py-18 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10">
             <div className="text-xs font-bold tracking-[0.24em] text-[#9B7738] uppercase mb-2">
@@ -265,17 +259,30 @@ export default function App() {
               Top <span className="italic text-[#9B7738]">Collections</span> at a Glance
             </h2>
             <p className="text-sm text-[#595F6A] mt-2">
-              Click any collection below to see <strong>every single price, size &amp; pack</strong> neatly inside.
+              Click a collection below to see <strong>every single price, color theme &amp; pack</strong> neatly inside.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
             {[
+              {
+                badge: 'NOW LIVE · 8 STYLES',
+                title: 'Mandala Pages',
+                price: formatPrice(29),
+                sub: 'to ' + formatPrice(199) + ' · 17 live packs & bundles',
+                highlight: false,
+                points: [
+                  '8 single-style ₹29 packs (25 designs)',
+                  '4 combos at ₹49 · big packs up to 200',
+                  'Shade in pencil, ink or color',
+                ],
+                col: 'mandalas' as CollectionKey,
+              },
               {
                 badge: 'LIVE ON PDFCART',
                 title: 'Kids Drawing Packs',
-                price: formatPrice(20, 1.49, currency),
-                sub: 'to ' + formatPrice(199, 9.99, currency) + ' · 13 live packs & bundles',
+                price: formatPrice(20),
+                sub: 'to ' + formatPrice(199) + ' · 13 live packs & bundles',
                 highlight: false,
                 points: [
                   '8 separate ₹20 packs (20–38 pg)',
@@ -285,43 +292,17 @@ export default function App() {
                 col: 'kids' as CollectionKey,
               },
               {
-                badge: 'MOST POPULAR',
-                title: 'Unique Mandalas',
-                price: formatPrice(29, 1.99, currency),
-                sub: 'to ' + formatPrice(199, 9.99, currency) + ' · 17 packs + Free Sampler',
+                badge: 'NEW YEAR 2027 · 4 COLORS',
+                title: '2027 Life Planners',
+                price: formatPrice(29),
+                sub: 'to ' + formatPrice(99) + ' · 4 luxury themes',
                 highlight: true,
                 points: [
-                  'Blank pen, pencil shading & Jewel art',
-                  'Pick 25, 50, 100, 150, or All 200',
-                  'Protected Look Inside every pack',
-                ],
-                col: 'mandalas' as CollectionKey,
-              },
-              {
-                badge: 'NEW YEAR 2027',
-                title: '2027 Life Planners',
-                price: formatPrice(29, 1.99, currency),
-                sub: 'to ' + formatPrice(99, 5.99, currency) + ' · 4 luxury themes',
-                highlight: false,
-                points: [
-                  'Exact 2027 dated pure-vector PDFs',
-                  '₹29 mini packs · ₹99 full planners',
+                  'Beige, Sage, Lavender & Midnight Gold',
+                  '₹29 mini packs · ₹99 full 70-page planners',
                   'Print on A4 or use on GoodNotes',
                 ],
                 col: 'planners' as CollectionKey,
-              },
-              {
-                badge: '200 COZY SCENES',
-                title: 'Cozy Bold & Easy',
-                price: formatPrice(29, 1.99, currency),
-                sub: 'to ' + formatPrice(199, 9.99, currency) + ' · 17 packs + Free Sampler',
-                highlight: false,
-                points: [
-                  '8 chunky-line themes × 25 scenes',
-                  'Marker, crayon & pencil friendly',
-                  'Pick 25, 50, 100, 150, or All 200',
-                ],
-                col: 'cozy' as CollectionKey,
               },
             ].map((tier, i) => (
               <motion.div
@@ -389,11 +370,14 @@ export default function App() {
           </div>
         </section>
 
+        {/* Promo videos */}
+        <WatchReels onLookInside={handleOpenPreview} />
+
         {/* ORGANIZED COLLECTIONS HUB (Click inside any category to see ALL prices & packs!) */}
         <section id="shop" className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-[#E5DDD0]">
           <AnimatePresence mode="wait">
             {!openCollection ? (
-              /* ---------- VIEW A: CLEAN 4-COLLECTION HUB ---------- */
+              /* ---------- VIEW A: COLLECTION HUB ---------- */
               <motion.div
                 key="hub"
                 initial={{ opacity: 0, y: 18 }}
@@ -410,12 +394,12 @@ export default function App() {
                     Choose a <span className="italic text-[#9B7738]">Category</span>
                   </h2>
                   <p className="text-sm text-[#595F6A] mt-2">
-                    Instead of scrolling through 58 files at once, click any of our <strong>4 digital product collections</strong> below to view <strong>all packs &amp; all prices cleanly inside!</strong>
+                    Pick <strong>Mandalas</strong>, <strong>Kids Drawing Templates</strong> or <strong>2027 Aesthetic Planners</strong> to view all packs, colors &amp; prices inside!
                   </p>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-7">
-                  {COLLECTIONS.map((col, i) => (
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+                  {ACTIVE_COLLECTIONS.map((col, i) => (
                     <motion.div
                       key={col.id}
                       initial={{ opacity: 0, y: 20 }}
@@ -461,7 +445,7 @@ export default function App() {
                             Available Prices Inside
                           </div>
                           <div className="text-sm font-extrabold text-[#141B29]">
-                            {currency === 'INR' ? col.priceSummaryInr : col.priceSummaryUsd}
+                            {col.priceSummary}
                           </div>
                         </div>
 
@@ -494,7 +478,7 @@ export default function App() {
                   </button>
 
                   <div className="flex flex-wrap gap-2">
-                    {COLLECTIONS.map((col) => (
+                    {ACTIVE_COLLECTIONS.map((col) => (
                       <button
                         key={col.id}
                         onClick={() => openCollectionView(col.id)}
@@ -504,7 +488,7 @@ export default function App() {
                             : 'bg-white text-[#595F6A] border border-[#DED6CA] hover:border-[#C49C56]'
                         }`}
                       >
-                        {col.title.split(' ')[0]} {col.id === 'planners' ? '2027' : col.id === 'cozy' ? 'Coloring' : ''}
+                        {col.id === 'mandalas' ? 'Mandalas' : col.title.split(' ')[0]} {col.id === 'planners' ? 'Planners' : col.id === 'cozy' ? 'Coloring' : ''}
                       </button>
                     ))}
                   </div>
@@ -550,7 +534,7 @@ export default function App() {
                                 : 'bg-[#F7F2E9] text-[#141B29] hover:bg-[#EAE1D2]'
                             }`}
                           >
-                            {currency === 'INR' ? chip.labelInr : chip.labelUsd}
+                            {chip.label}
                           </button>
                         );
                       })}
@@ -617,7 +601,6 @@ export default function App() {
                         <ProductCard
                           key={product.id}
                           product={product}
-                          currency={currency}
                           index={i}
                           onLookInside={handleOpenPreview}
                           onOpenDetails={(p) => setDetailProduct(p)}
@@ -651,7 +634,7 @@ export default function App() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid max-w-2xl mx-auto gap-6">
               {freebies.map((f) => (
                 <motion.div
                   key={f.id}
@@ -781,7 +764,6 @@ export default function App() {
 
       <ProductDetailModal
         product={detailProduct}
-        currency={currency}
         onClose={() => setDetailProduct(null)}
         onLookInside={handleOpenPreview}
         onMissingLink={(p) => setLinkNoticeProduct(p)}
@@ -789,7 +771,6 @@ export default function App() {
 
       <SecureBookPreviewModal
         product={previewProduct}
-        currency={currency}
         onClose={() => setPreviewProduct(null)}
         onMissingLink={(p) => setLinkNoticeProduct(p)}
       />

@@ -1,9 +1,8 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles, BookOpen, Download, ShieldCheck, Printer } from 'lucide-react';
-import { formatPrice, type Currency } from '../utils/format';
+import { formatPrice } from '../utils/format';
 
 interface HeroProps {
-  currency: Currency;
   onOpenQuickPreview: () => void;
 }
 
@@ -15,7 +14,7 @@ const SPARKS = [
   { top: '68%', right: '6%', size: 13, delay: 1.6 },
 ];
 
-export default function Hero({ currency, onOpenQuickPreview }: HeroProps) {
+export default function Hero({ onOpenQuickPreview }: HeroProps) {
   return (
     <section className="relative overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
       {/* Soft warm radial aura */}
@@ -56,13 +55,10 @@ export default function Hero({ currency, onOpenQuickPreview }: HeroProps) {
           </h1>
 
           <p className="text-base sm:text-lg text-[#454A54] max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            Discover <strong className="text-[#141B29]">200 Unique Mandala Templates</strong> for
-            crisp black-pen, <strong className="text-[#141B29]">pencil drawing &amp; pencil filling</strong>{' '}
-            (plus Dot &amp; Jewel coloring),{' '}
-            <strong className="text-[#141B29]">200 Cozy Bold &amp; Easy Coloring</strong> pages,{' '}
-            <strong className="text-[#141B29]">Kids Drawing Packs</strong>, and pure-vector{' '}
-            <strong className="text-[#141B29]">2027 Aesthetic Planners</strong> — preview every book
-            safely inside before you buy.
+            Discover <strong className="text-[#141B29]">2027 Aesthetic Life Planners</strong> in{' '}
+            <strong className="text-[#141B29]">4 signature color themes</strong> (70 pure-vector pages for ₹99,
+            or ₹29 mini packs), <strong className="text-[#141B29]">Mandala Pages</strong> (from ₹29) and <strong className="text-[#141B29]">Kids Drawing Packs</strong>{' '}
+            (20–207 screen-free printable pages from ₹20) — preview every book safely inside before you buy.
           </p>
 
           {/* CTA Buttons */}
@@ -128,11 +124,11 @@ export default function Hero({ currency, onOpenQuickPreview }: HeroProps) {
             />
             <div className="pt-2.5 pb-1 px-2 flex items-center justify-between text-xs">
               <span className="font-bold text-[#141B29]">2027 Planners</span>
-              <span className="font-bold text-[#9B7738]">From {formatPrice(29, 1.99, currency)}</span>
+              <span className="font-bold text-[#9B7738]">From {formatPrice(29)}</span>
             </div>
           </motion.div>
 
-          {/* Right front hero card — Before & After Mandala */}
+          {/* Right front hero card — Kids Drawing Templates */}
           <motion.div
             initial={{ opacity: 0, y: 40, rotate: 6 }}
             animate={{ opacity: 1, y: [0, 8, 0], rotate: 4 }}
@@ -144,18 +140,18 @@ export default function Hero({ currency, onOpenQuickPreview }: HeroProps) {
             className="absolute right-1 sm:right-4 bottom-2 sm:bottom-4 w-[62%] sm:w-[58%] bg-white rounded-2xl p-2.5 shadow-[0_28px_70px_rgba(20,27,41,0.24)] border border-[#C49C56]/60 cursor-pointer"
           >
             <img
-              src="/images/mandala-before-after.jpg"
-              alt="200 Unique Mandalas Preview"
+              src="/images/covers/k-bundle-207.jpg"
+              alt="Kids Drawing Templates 207 Pack"
               className="w-full aspect-square object-cover rounded-xl"
               draggable={false}
             />
             <div className="pt-2.5 pb-1 px-2 flex items-center justify-between">
               <div>
-                <div className="font-bold text-sm text-[#141B29]">200 Mandala Drawings</div>
-                <div className="text-[11px] text-[#6B7078]">Pen, Pencil Filling &amp; Jewel Art</div>
+                <div className="font-bold text-sm text-[#141B29]">Kids Drawing Packs</div>
+                <div className="text-[11px] text-[#6B7078]">13 Live Packs · Up to 207 Pages</div>
               </div>
               <span className="bg-[#141B29] text-[#E2C78E] text-xs font-bold px-2.5 py-1 rounded-full">
-                From {formatPrice(29, 1.99, currency)}
+                From {formatPrice(20)}
               </span>
             </div>
           </motion.div>
@@ -171,8 +167,8 @@ export default function Hero({ currency, onOpenQuickPreview }: HeroProps) {
               <Sparkles className="w-4 h-4 text-[#E2C78E]" />
             </div>
             <div className="leading-tight">
-              <div className="text-xs font-bold text-white">920+ Ready Pages</div>
-              <div className="text-[10px] text-[#E2C78E]">4 Complete Collections</div>
+              <div className="text-xs font-bold text-white">4 Planner Themes</div>
+              <div className="text-[10px] text-[#E2C78E]">Mandalas, Kids &amp; Planners</div>
             </div>
           </motion.div>
         </div>

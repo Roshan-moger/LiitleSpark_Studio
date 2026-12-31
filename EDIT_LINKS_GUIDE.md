@@ -17,12 +17,9 @@ buyUrl: 'https://superprofile.bio/vp/your-product-link',
 Every card, detail popup, AND the "Look Inside" Book Preview modal automatically updates!
 
 ## 3. How to Add Real Reel Videos (`.mp4`)
-1. Drop your vertical 9:16 `.mp4` videos into **`public/reels/`** (example: `public/reels/mandala-flip.mp4`).
-2. Open **`src/data/reels.ts`** and set:
-   ```ts
-   videoUrl: '/reels/mandala-flip.mp4',
-   externalUrl: 'https://www.instagram.com/reel/...',
-   ```
+1. Put a vertical 9:16 `.mp4` and a `.jpg` poster with the same name into **`public/reels/planners/`**, **`public/reels/mandalas/`** or **`public/reels/kids/`**.
+2. Open **`src/data/watchReels.ts`** and add the file name (`slug`) and the `productId` from `products.ts`.
+   Price and buy link are picked up from `products.ts` automatically.
 
 ## 4. How Your PDF Security Works (Honest Summary)
 - **Full paid PDFs are NOT placed in `public/`**, so nobody can find or download your original high-res files from the website!

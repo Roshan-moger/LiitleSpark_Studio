@@ -5,10 +5,17 @@ dist-ssr/
 *.local
 
 # Marketing Reels (kept outside website repo in D:\Digital Product\LittleSpark_Marketing_Reels\)
-public/reels/
+public/reels/*
 *.mp4
 *.mov
 *.webm
+# ...except the reels the site plays
+!public/reels/planners/
+!public/reels/planners/*.mp4
+!public/reels/kids/
+!public/reels/kids/*.mp4
+!public/reels/mandalas/
+!public/reels/mandalas/*.mp4
 
 # Temp & Scripts Artifacts
 scripts/_*/

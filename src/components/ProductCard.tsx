@@ -1,11 +1,10 @@
 import { motion } from 'framer-motion';
 import { BookOpen, ExternalLink, Clock, Sparkles } from 'lucide-react';
 import type { ProductItem } from '../data/products';
-import { formatPrice, type Currency } from '../utils/format';
+import { formatPrice } from '../utils/format';
 
 interface ProductCardProps {
   product: ProductItem;
-  currency: Currency;
   index: number;
   onLookInside: (product: ProductItem) => void;
   onOpenDetails: (product: ProductItem) => void;
@@ -23,7 +22,6 @@ const BADGE_STYLES: Record<NonNullable<ProductItem['badgeTone']>, string> = {
 
 export default function ProductCard({
   product,
-  currency,
   index,
   onLookInside,
   onOpenDetails,
@@ -129,11 +127,11 @@ export default function ProductCard({
                   isFree ? 'text-emerald-700' : 'text-[#141B29]'
                 }`}
               >
-                {formatPrice(product.priceInr, product.priceUsd, currency)}
+                {formatPrice(product.priceInr)}
               </span>
               {product.compareInr && !isFree && (
                 <span className="text-xs text-[#9B9CA3] line-through">
-                  {formatPrice(product.compareInr, product.compareUsd ?? 0, currency)}
+                  {formatPrice(product.compareInr)}
                 </span>
               )}
             </div>

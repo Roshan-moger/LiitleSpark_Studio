@@ -2,11 +2,10 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, BookOpen, ExternalLink, CheckCircle2, FileText, ShieldCheck } from 'lucide-react';
 import type { ProductItem } from '../data/products';
-import { formatPrice, type Currency } from '../utils/format';
+import { formatPrice } from '../utils/format';
 
 interface ProductDetailModalProps {
   product: ProductItem | null;
-  currency: Currency;
   onClose: () => void;
   onLookInside: (product: ProductItem) => void;
   onMissingLink: (product: ProductItem) => void;
@@ -14,7 +13,6 @@ interface ProductDetailModalProps {
 
 export default function ProductDetailModal({
   product,
-  currency,
   onClose,
   onLookInside,
   onMissingLink,
@@ -147,11 +145,11 @@ export default function ProductDetailModal({
             <div className="mt-auto space-y-3">
               <div className="flex items-baseline gap-2">
                 <span className={`text-3xl font-extrabold ${isFree ? 'text-emerald-700' : 'text-[#141B29]'}`}>
-                  {formatPrice(product.priceInr, product.priceUsd, currency)}
+                  {formatPrice(product.priceInr)}
                 </span>
                 {product.compareInr && !isFree && (
                   <span className="text-sm text-[#9B9CA3] line-through">
-                    {formatPrice(product.compareInr, product.compareUsd ?? 0, currency)}
+                    {formatPrice(product.compareInr)}
                   </span>
                 )}
               </div>

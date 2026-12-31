@@ -12,11 +12,10 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import type { ProductItem } from '../data/products';
-import { formatPrice, type Currency } from '../utils/format';
+import { formatPrice } from '../utils/format';
 
 interface SecureBookPreviewModalProps {
   product: ProductItem | null;
-  currency: Currency;
   onClose: () => void;
   onMissingLink: (product: ProductItem) => void;
 }
@@ -30,7 +29,6 @@ interface SecureBookPreviewModalProps {
  */
 export default function SecureBookPreviewModal({
   product,
-  currency,
   onClose,
   onMissingLink,
 }: SecureBookPreviewModalProps) {
@@ -277,7 +275,7 @@ export default function SecureBookPreviewModal({
             >
               {isFree
                 ? 'Unlock Full Clean Free PDF'
-                : `Buy Clean Printable PDF · ${formatPrice(product.priceInr, product.priceUsd, currency)}`}
+                : `Buy Clean Printable PDF · ${formatPrice(product.priceInr)}`}
               <ExternalLink className="w-3.5 h-3.5" />
             </button>
           </div>
