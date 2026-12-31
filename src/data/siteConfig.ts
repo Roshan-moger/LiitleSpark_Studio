@@ -10,6 +10,9 @@ export const SITE_CONFIG = {
   announcement:
     'Live Now on PDFCart: Mandala Packs from ₹29 · Kids Drawing Packs from ₹20 · Cozy Coloring from ₹29 · 2027 Aesthetic Planners (4 Themes · ₹99 Full / ₹29 Mini)',
 
+  // Short version shown on phones and tablets
+  announcementShort: 'Printable PDFs from ₹20 · Instant download',
+
   // Your live website & main store URLs!
   websiteUrl: 'https://littlespark-studio.netlify.app/',
   storeUrl: 'https://pdfcart.in/@roshanmoger',

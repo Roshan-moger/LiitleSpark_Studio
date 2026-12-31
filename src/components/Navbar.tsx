@@ -24,9 +24,10 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 no-print">
       {/* Top Announcement Bar */}
       <div className="bg-[#141B29] text-[#E2C78E] text-[11px] sm:text-xs font-medium py-2 px-4 text-center tracking-wide border-b border-[#C49C56]/25">
-        <span className="inline-flex items-center gap-1.5 justify-center">
+        <span className="flex min-w-0 items-center gap-1.5 justify-center">
           <Sparkles className="w-3.5 h-3.5 shrink-0" />
-          <span className="truncate">{SITE_CONFIG.announcement}</span>
+          <span className="truncate lg:hidden">{SITE_CONFIG.announcementShort}</span>
+          <span className="truncate hidden lg:inline">{SITE_CONFIG.announcement}</span>
         </span>
       </div>
 
@@ -84,7 +85,7 @@ export default function Navbar() {
             <button
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle Menu"
-              className="md:hidden p-2 rounded-full border border-[#D4CCC0] bg-white text-[#141B29] cursor-pointer"
+              className="md:hidden p-3 rounded-full border border-[#D4CCC0] bg-white text-[#141B29] cursor-pointer"
             >
               {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
@@ -106,11 +107,20 @@ export default function Navbar() {
                     key={l.href}
                     href={l.href}
                     onClick={() => setMobileOpen(false)}
-                    className="text-sm font-semibold text-[#141B29] py-1.5 border-b border-[#E5DEC9]/60"
+                    className="text-sm font-semibold text-[#141B29] py-2.5 border-b border-[#E5DEC9]/60"
                   >
                     {l.label}
                   </a>
                 ))}
+                <a
+                  href={SITE_CONFIG.storeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center justify-center gap-2 bg-[#141B29] text-[#F7F2E9] text-sm font-semibold px-4 py-3 rounded-full"
+                >
+                  <ShoppingBag className="w-4 h-4 text-[#E2C78E]" />
+                  Visit PDFCart Store
+                </a>
               </div>
             </motion.div>
           )}

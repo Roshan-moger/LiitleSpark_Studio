@@ -322,14 +322,14 @@ export default function App() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: i * 0.08 }}
                 whileHover={{ y: -6 }}
-                className={`rounded-3xl p-6 flex flex-col border transition-shadow ${
+                className={`rounded-3xl p-5 sm:p-6 flex flex-col border transition-shadow ${
                   tier.highlight
                     ? 'bg-[#141B29] text-white border-[#C49C56] shadow-[0_24px_60px_rgba(20,27,41,0.28)] ring-2 ring-[#C49C56]/40 lg:-mt-2 lg:mb-2'
                     : 'bg-white text-[#141B29] border-[#E5DDD0] shadow-md'
                 }`}
               >
                 <span
-                  className={`self-start text-[10px] font-extrabold tracking-widest px-3 py-1 rounded-full mb-5 ${
+                  className={`self-start text-[10px] font-extrabold tracking-widest px-3 py-1 rounded-full mb-3 sm:mb-5 ${
                     tier.highlight ? 'bg-[#C49C56] text-[#141B29]' : 'bg-[#F7F2E9] text-[#9B7738]'
                   }`}
                 >
@@ -344,13 +344,13 @@ export default function App() {
                   From {tier.price}
                 </div>
                 <p
-                  className={`text-xs mt-1 mb-6 ${
+                  className={`text-xs mt-1 mb-4 sm:mb-6 ${
                     tier.highlight ? 'text-white/75' : 'text-[#6B7078]'
                   }`}
                 >
                   {tier.sub}
                 </p>
-                <ul className="space-y-3 text-sm mb-7 flex-1">
+                <ul className="hidden sm:block space-y-3 text-sm mb-7 flex-1">
                   {tier.points.map((pt, k) => (
                     <li key={k} className="flex items-start gap-2.5">
                       <Check
@@ -689,7 +689,7 @@ export default function App() {
 
         {/* Why LittleSpark Studio */}
         <section className="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
             {[
               { icon: Printer, title: 'Pure-White Print Ready', desc: 'Clean high-contrast pages save ink and print sharp on any home printer.' },
               { icon: ShieldCheck, title: 'Protected Look Inside', desc: 'Safely flip through real watermarked samples before spending a single rupee.' },
@@ -702,12 +702,12 @@ export default function App() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.06 }}
-                className="bg-white rounded-2xl p-6 border border-[#E5DDD0] shadow-xs"
+                className="bg-white rounded-2xl p-4 sm:p-6 border border-[#E5DDD0] shadow-xs"
               >
                 <div className="w-11 h-11 rounded-2xl bg-[#141B29] text-[#E2C78E] flex items-center justify-center mb-4">
                   <item.icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-serif text-xl font-bold text-[#141B29] mb-1.5">{item.title}</h3>
+                <h3 className="font-serif text-lg sm:text-xl leading-tight font-bold text-[#141B29] mb-1.5">{item.title}</h3>
                 <p className="text-xs text-[#595F6A] leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}

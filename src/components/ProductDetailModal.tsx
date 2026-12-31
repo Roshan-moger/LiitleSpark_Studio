@@ -64,19 +64,19 @@ export default function ProductDetailModal({
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ duration: 0.25 }}
           onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#F7F2E9] rounded-3xl border border-[#C49C56]/45 shadow-2xl grid md:grid-cols-2"
+          className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto bg-[#F7F2E9] rounded-3xl border border-[#C49C56]/45 shadow-2xl grid grid-cols-1 md:grid-cols-2"
         >
           <button
             onClick={onClose}
-            className="absolute top-3.5 right-3.5 z-10 p-2 rounded-full bg-white/90 hover:bg-white text-[#141B29] shadow-md cursor-pointer"
+            className="absolute top-3.5 right-3.5 z-10 p-3 rounded-full bg-white/90 hover:bg-white text-[#141B29] shadow-md cursor-pointer"
             aria-label="Close"
           >
             <X className="w-4 h-4" />
           </button>
 
           {/* Left Photo Gallery */}
-          <div className="p-4 sm:p-6 bg-white/70 flex flex-col gap-3 protected-surface">
-            <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#EFE8DC] border border-[#E2D9CB]">
+          <div className="min-w-0 p-3 sm:p-6 bg-white/70 flex flex-col gap-3 protected-surface">
+            <div className="relative aspect-4/3 md:aspect-square rounded-2xl overflow-hidden bg-[#EFE8DC] border border-[#E2D9CB]">
               <img
                 src={product.gallery[imgIdx] ?? product.coverImage}
                 alt={product.title}
@@ -111,13 +111,13 @@ export default function ProductDetailModal({
           </div>
 
           {/* Right Product Info */}
-          <div className="p-6 sm:p-8 flex flex-col">
+          <div className="min-w-0 p-5 sm:p-8 flex flex-col">
             <div className="flex items-center gap-2 text-xs font-bold text-[#9B7738] uppercase tracking-wider mb-2">
               <FileText className="w-3.5 h-3.5" />
               {product.pagesLabel}
             </div>
 
-            <h2 className="font-serif text-3xl font-bold text-[#141B29] leading-tight mb-3">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#141B29] leading-tight mb-3">
               {product.title}
             </h2>
 

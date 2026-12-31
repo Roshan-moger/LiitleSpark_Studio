@@ -54,7 +54,13 @@ export default function Hero({ onOpenQuickPreview }: HeroProps) {
             Made Printable.
           </h1>
 
-          <p className="text-base sm:text-lg text-[#454A54] max-w-xl mx-auto lg:mx-0 leading-relaxed">
+          <p className="sm:hidden text-base text-[#454A54] leading-relaxed">
+            Printable <strong className="text-[#141B29]">2027 planners</strong>, <strong className="text-[#141B29]">mandalas</strong>,{' '}
+            <strong className="text-[#141B29]">cozy coloring</strong> &amp; <strong className="text-[#141B29]">kids packs</strong> from ₹20.
+            Look inside before you buy.
+          </p>
+
+          <p className="hidden sm:block text-base sm:text-lg text-[#454A54] max-w-xl mx-auto lg:mx-0 leading-relaxed">
             Discover <strong className="text-[#141B29]">2027 Aesthetic Life Planners</strong> in{' '}
             <strong className="text-[#141B29]">4 signature color themes</strong> (70 pure-vector pages for ₹99,
             or ₹29 mini packs), <strong className="text-[#141B29]">Mandala Pages</strong> (from ₹29) and <strong className="text-[#141B29]">Kids Drawing Packs</strong>{' '}
@@ -67,7 +73,7 @@ export default function Hero({ onOpenQuickPreview }: HeroProps) {
               href="#shop"
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-2 bg-[#141B29] text-[#F7F2E9] hover:bg-[#1F2A3E] font-semibold px-7 py-3.5 rounded-full shadow-[0_12px_28px_rgba(20,27,41,0.22)] transition-colors text-sm cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#141B29] text-[#F7F2E9] hover:bg-[#1F2A3E] font-semibold px-7 py-3.5 rounded-full shadow-[0_12px_28px_rgba(20,27,41,0.22)] transition-colors text-sm cursor-pointer"
             >
               Explore All Packs
               <ArrowRight className="w-4 h-4 text-[#E2C78E]" />
@@ -77,7 +83,7 @@ export default function Hero({ onOpenQuickPreview }: HeroProps) {
               onClick={onOpenQuickPreview}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.98 }}
-              className="inline-flex items-center gap-2 bg-white border border-[#C49C56] text-[#141B29] hover:bg-[#FAF6EE] font-semibold px-6 py-3.5 rounded-full shadow-xs transition-colors text-sm cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#C49C56] text-[#141B29] hover:bg-[#FAF6EE] font-semibold px-6 py-3.5 rounded-full shadow-xs transition-colors text-sm cursor-pointer"
             >
               <BookOpen className="w-4 h-4 text-[#9B7738]" />
               Look Inside Preview
@@ -89,7 +95,7 @@ export default function Hero({ onOpenQuickPreview }: HeroProps) {
             {[
               { icon: Download, title: 'Instant PDF', sub: 'Download anytime' },
               { icon: Printer, title: 'Reprint Forever', sub: 'A4 & Tablet ready' },
-              { icon: ShieldCheck, title: 'Protected Preview', sub: 'Inspect before buying' },
+              { icon: ShieldCheck, title: 'Look Inside', sub: 'See before you buy' },
             ].map((it, idx) => (
               <div key={idx} className="flex flex-col items-center lg:items-start gap-0.5 text-center lg:text-left">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#141B29]">
@@ -103,7 +109,7 @@ export default function Hero({ onOpenQuickPreview }: HeroProps) {
         </motion.div>
 
         {/* Right Animated Fanned Showcase */}
-        <div className="lg:col-span-6 relative h-[380px] sm:h-[470px] flex items-center justify-center protected-surface">
+        <div className="lg:col-span-6 relative h-[330px] sm:h-[470px] flex items-center justify-center protected-surface">
           {/* Left tilted card — 2027 Planner */}
           <motion.div
             initial={{ opacity: 0, x: -40, rotate: -14 }}
@@ -147,10 +153,10 @@ export default function Hero({ onOpenQuickPreview }: HeroProps) {
             />
             <div className="pt-2.5 pb-1 px-2 flex items-center justify-between">
               <div>
-                <div className="font-bold text-sm text-[#141B29]">Kids Drawing Packs</div>
-                <div className="text-[11px] text-[#6B7078]">13 Live Packs · Up to 207 Pages</div>
+                <div className="font-bold text-xs sm:text-sm text-[#141B29]">Kids Packs</div>
+                <div className="hidden sm:block text-[11px] text-[#6B7078]">13 Live Packs · Up to 207 Pages</div>
               </div>
-              <span className="bg-[#141B29] text-[#E2C78E] text-xs font-bold px-2.5 py-1 rounded-full">
+              <span className="bg-[#141B29] text-[#E2C78E] text-xs font-bold px-2.5 py-1 rounded-full whitespace-nowrap">
                 From {formatPrice(20)}
               </span>
             </div>
