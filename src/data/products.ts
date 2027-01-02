@@ -20,7 +20,7 @@ export type ProductCategory =
   | 'kids'
   | 'freebies';
 
-export type SizeFilter = 'all' | 'free' | 'mini' | '25' | '50' | '70' | '75' | '100' | '150' | '200+';
+export type SizeFilter = 'all' | 'free' | 'mini' | '25' | '49' | '50' | '70' | '75' | '100' | '150' | '200+';
 
 export type TopicFilter =
   | 'all'
@@ -455,8 +455,28 @@ export const PRODUCTS: ProductItem[] = [
   },
 
   // ===================================================================
-  //  2027 AESTHETIC PLANNERS — 70-PAGE THEMES / MINI PACKS
+  //  2027 AESTHETIC PLANNERS — VISION BOARD KIT / 70-PAGE THEMES / MINI PACKS
   // ===================================================================
+  {
+    id: 'p-vision-board',
+    title: '2027 Vision Board Kit — Photos, Quotes & Goal Pages',
+    shortTitle: '2027 Vision Board Kit',
+    category: 'planners',
+    sizeBucket: '49',
+    topicTags: ['calendar-study', 'budget-habits'],
+    priceInr: 99,
+    pagesLabel: '49 Pages · 277 Picture Files',
+    badge: 'NEW FOR 2027',
+    badgeTone: 'plum',
+    accentColor: '#C8102E',
+    coverImage: '/images/covers/p-vision-board.jpg',
+    gallery: ['/images/vision-photos.jpg', '/images/vision-words.jpg', '/images/vision-goals.jpg', '/images/vision-phone.jpg'],
+    previewPages: makePages('p-vision', ['Cover', 'Finished Board', 'Travel Photos', 'Home Photos', 'Magazine Covers', 'Photo Quotes', 'Phone Alerts', 'Tickets', '2027 Centrepieces', 'Goal Page']),
+    description: 'Make your 2027 vision board in one evening. Cut out real photos, magazine covers, quotes and tickets, then plan each goal.',
+    highlights: ['Real photos for 8 areas of life, plus quotes, letters, tape & bows', '8 goal pages, year plan, habit & savings trackers', '277 separate picture files for Canva or your phone'],
+    format: 'ZIP: A4 PDF + picture files (67 MB)',
+    buyUrl: 'https://pdfcart.in/p/2027-vision-board-kit-goal-planner-cut-outs-49-p',
+  },
   {
     id: 'p-theme-beige',
     title: '2027 Aesthetic Planner — Minimal Warm Beige',

@@ -73,7 +73,7 @@ export default function Footer() {
             <li><a href={SITE_CONFIG.storeUrl} target="_blank" rel="noopener noreferrer" className="text-[#E2C78E] font-semibold hover:underline">Full Store (pdfcart.in/@roshanmoger)</a></li>
             <li><a href="#shop" className="hover:text-[#E2C78E] transition-colors">200 Mandalas (Pen &amp; Pencil Filling)</a></li>
             <li><a href="#shop" className="hover:text-[#E2C78E] transition-colors">Kids Drawing Packs (₹20–₹199)</a></li>
-            <li><a href="#shop" className="hover:text-[#E2C78E] transition-colors">2027 Aesthetic Planners</a></li>
+            <li><a href="#shop" className="hover:text-[#E2C78E] transition-colors">2027 Planners &amp; Vision Board</a></li>
             <li><a href="#shop" className="hover:text-[#E2C78E] transition-colors">Cozy Bold &amp; Easy Coloring (200)</a></li>
             <li><a href="#freebies" className="hover:text-[#E2C78E] transition-colors">Free Sample PDFs</a></li>
             <li><a href="#faq" className="hover:text-[#E2C78E] transition-colors">FAQ &amp; Print Help</a></li>

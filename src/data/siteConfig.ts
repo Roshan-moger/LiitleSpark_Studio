@@ -8,10 +8,10 @@ export const SITE_CONFIG = {
   brandName: 'LittleSpark Studio',
   tagline: 'Thoughtfully crafted digital downloads for calm, creativity & everyday joy.',
   announcement:
-    'Live Now on PDFCart: Mandala Packs from ₹29 · Kids Drawing Packs from ₹20 · Cozy Coloring from ₹29 · 2027 Aesthetic Planners (4 Themes · ₹99 Full / ₹29 Mini)',
+    'New: 2027 Vision Board Kit ₹99 · Mandala Packs from ₹29 · Kids Drawing Packs from ₹20 · Cozy Coloring from ₹29 · 2027 Planners from ₹29',
 
   // Short version shown on phones and tablets
-  announcementShort: 'Printable PDFs from ₹20 · Instant download',
+  announcementShort: 'New: 2027 Vision Board Kit · ₹99',
 
   // Your live website & main store URLs!
   websiteUrl: 'https://littlespark-studio.netlify.app/',

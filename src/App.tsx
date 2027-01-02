@@ -92,18 +92,19 @@ const COLLECTIONS: CollectionDef[] = [
   },
   {
     id: 'planners',
-    title: '2027 Aesthetic Planners',
+    title: '2027 Planners & Vision Board',
     subtitle:
-      'Pure infinite-DPI vector PDFs with exact 2027 dates. 4 luxury themes (70 pages each) plus 4 focused mini packs — print or GoodNotes ready!',
-    badge: '9 PACKS · FREE TO ₹99',
+      'New: the 2027 Vision Board Kit with real photos, quotes and goal pages. Plus 4 luxury planner themes (70 pages each) and 4 focused mini packs, all with exact 2027 dates.',
+    badge: '10 PACKS · FREE TO ₹99',
     cover: '/images/planner-hero.jpg',
     accent: '#3D352E',
     priceSummary: 'Free · ₹29 · ₹99',
-    countLabel: '4 Minis + 4 Themes + Free',
+    countLabel: 'Vision Board + 4 Themes + 4 Minis + Free',
     priceChips: [
       { label: 'All Planners', size: 'all' },
       { label: 'Free Sampler', size: 'free' },
       { label: '₹29 Mini (8–16 Pg)', size: 'mini' },
+      { label: '₹99 Vision Board (49 Pg)', size: '49' },
       { label: '₹99 Full (70 Pg)', size: '70' },
     ],
     topics: ['all', 'calendar-study', 'budget-habits', 'all-styles'],
@@ -290,13 +291,13 @@ export default function App() {
               },
               {
                 badge: 'NEW YEAR 2027 · 4 COLORS',
-                title: '2027 Life Planners',
+                title: '2027 Planners & Vision Board',
                 price: formatPrice(29),
                 sub: 'to ' + formatPrice(99) + ' · 4 luxury themes',
                 highlight: true,
                 points: [
-                  'Beige, Sage, Lavender & Midnight Gold',
-                  '₹29 mini packs · ₹99 full 70-page planners',
+                  'New: 2027 Vision Board Kit, 49 pages for ₹99',
+                  '₹29 mini packs · ₹99 full planners in 4 colors',
                   'Print on A4 or use on GoodNotes',
                 ],
                 col: 'planners' as CollectionKey,
@@ -401,7 +402,7 @@ export default function App() {
                     Choose a <span className="italic text-[#9B7738]">Category</span>
                   </h2>
                   <p className="text-sm text-[#595F6A] mt-2">
-                    Pick <strong>Mandalas</strong>, <strong>Kids Drawing Templates</strong>, <strong>2027 Aesthetic Planners</strong> or <strong>Cozy Coloring</strong> to view all packs, colors &amp; prices inside!
+                    Pick <strong>Mandalas</strong>, <strong>Kids Drawing Templates</strong>, <strong>2027 Planners &amp; Vision Board</strong> or <strong>Cozy Coloring</strong> to view all packs, colors &amp; prices inside!
                   </p>
                 </div>
 
